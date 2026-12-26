@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>学生工作台 - 校园作业提交与批改系统</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #eef5ff;
+            color: #0f172a;
+        }
+
+        .topbar {
+            height: 72px;
+            background: linear-gradient(135deg, #0f172a, #1e40af);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 56px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-info {
+            font-size: 15px;
+            color: #dbeafe;
+        }
+
+        .logout-btn {
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .logout-btn:active {
+            background: linear-gradient(135deg, #7c3aed, #9333ea);
+            transform: scale(0.96);
+        }
+
+        .container {
+            width: 1180px;
+            margin: 38px auto;
+        }
+
+        .header-card {
+            background: linear-gradient(135deg, #2563eb, #0284c7);
+            color: white;
+            border-radius: 24px;
+            padding: 34px 38px;
+            box-shadow: 0 16px 40px rgba(37, 99, 235, 0.22);
+            margin-bottom: 26px;
+        }
+
+        .header-card h1 {
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .header-card p {
+            color: #dbeafe;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 280px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .side-card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+            border: 1px solid #dbeafe;
+        }
+
+        .side-card h2 {
+            font-size: 22px;
+            margin-bottom: 18px;
+            color: #0f172a;
+        }
+
+        .filter-tip {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e3a8a;
+            border-radius: 14px;
+            padding: 12px;
+            line-height: 1.7;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .filter-group {
+            margin-bottom: 16px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .filter-group select {
+            width: 100%;
+            height: 42px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            padding: 0 12px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+        }
+
+        .filter-group select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        .side-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .main-content h2 {
+            font-size: 24px;
+            margin-bottom: 18px;
+            color: #0f172a;
+        }
+
+        .count-line {
+            margin-bottom: 18px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .homework-card {
+            background: white;
+            border-radius: 20px;
+            padding: 26px 30px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+            border: 1px solid #dbeafe;
+            margin-bottom: 20px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 180px;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .course-line {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .course-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 13px;
+        }
+
+        .teacher-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 13px;
+        }
+
+        .homework-title {
+            font-size: 21px;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 12px;
+        }
+
+        .homework-info {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .homework-requirement {
+            max-width: 650px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .right-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            min-width: 76px;
+            text-align: center;
+            align-self: center;
+        }
+
+        .status-unsubmitted {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .status-submitted {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .status-graded {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 12px;
+            padding: 11px 18px;
+            background: linear-gradient(135deg, #2563eb, #0284c7);
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            white-space: nowrap;
+            transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover {
+            opacity: 0.94;
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+        }
+
+        .btn:active {
+            background: linear-gradient(135deg, #7c3aed, #9333ea);
+            transform: scale(0.96);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+        }
+
+        .btn-secondary {
+            background: #64748b;
+        }
+
+        .detail-btn {
+            width: 150px;
+        }
+
+        .empty-card {
+            background: white;
+            border-radius: 20px;
+            padding: 34px;
+            text-align: center;
+            color: #64748b;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+            border: 1px solid #dbeafe;
+        }
+
+        #filterEmpty {
+            display: none;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                width: 92%;
+            }
+
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .homework-card {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+
+<div class="topbar">
+    <div class="logo">课序 · 作业管理</div>
+
+    <div class="top-actions">
+        <div class="user-info">
+            当前用户：<span th:text="${user.realName}">张三</span>（学生）
+        </div>
+        <a class="logout-btn" href="/logout">退出登录</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="header-card">
+        <h1>学生工作台</h1>
+        <p>
+            你可以按照教师、课程和作业状态筛选作业，分别进入作业详情页面或上传作业页面。
+        </p>
+    </div>
+
+    <div class="dashboard-layout">
+        <div class="side-card">
+            <h2>作业筛选</h2>
+
+            <div class="filter-tip">
+                可以先选择老师，再选择该老师的课程，也可以按提交或批改状态筛选作业。
+            </div>
+
+            <div class="filter-group">
+                <label>选择老师</label>
+                <select id="teacherFilter">
+                    <option value="">全部老师</option>
+                    <option th:each="teacher : ${teacherList}"
+                            th:value="${teacher.id}"
+                            th:text="${teacher.realName}">
+                        王老师
+                    </option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>选择课程</label>
+                <select id="courseFilter">
+                    <option value="">全部课程</option>
+                    <option th:each="course : ${courseList}"
+                            th:value="${course.id}"
+                            th:attr="data-teacher-id=${course.teacherId}"
+                            th:text="${course.courseName + '（' + course.className + '）'}">
+                        网络编程（计科一班）
+                    </option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>作业状态</label>
+                <select id="statusFilter">
+                    <option value="">全部状态</option>
+                    <option value="未提交">未提交</option>
+                    <option value="已提交">已提交</option>
+                    <option value="已批改">已批改</option>
+                </select>
+            </div>
+
+            <div class="side-actions">
+                <button type="button" class="btn" onclick="resetFilter()">显示全部作业</button>
+                <a class="btn btn-secondary" href="/student/home">刷新作业</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <h2>我的作业</h2>
+
+            <div class="count-line">
+                当前显示 <span id="visibleCount">0</span> 个作业
+            </div>
+
+            <div th:if="${#lists.isEmpty(homeworkList)}" class="empty-card">
+                暂无作业。
+            </div>
+
+            <div id="filterEmpty" class="empty-card">
+                当前筛选条件下暂无作业。
+            </div>
+
+            <div class="homework-card homework-item"
+                 th:each="homework : ${homeworkList}"
+                 th:with="sub=${submissionMap[homework.id]},
+                          course=${courseMap[homework.id]},
+                          teacher=${teacherMap[homework.id]}"
+                 th:attr="data-teacher-id=${homework.teacherId},
+                          data-course-id=${homework.courseId},
+                          data-status=${sub == null ? '未提交' : (sub.status == 'GRADED' ? '已批改' : '已提交')}">
+
+                <div>
+                    <div class="course-line">
+                        <span class="teacher-tag"
+                              th:text="${teacher == null ? '未知教师' : teacher.realName}">
+                            王老师
+                        </span>
+
+                        <span class="course-tag"
+                              th:text="${course == null ? '未关联课程' : course.courseName + '（' + course.className + '）'}">
+                            网络编程（计科一班）
+                        </span>
+                    </div>
+
+                    <div class="homework-title" th:text="${homework.title}">
+                        网络编程课程设计报告
+                    </div>
+
+                    <div class="homework-info">
+                        <div>
+                            截止时间：
+                            <span th:text="${#temporals.format(homework.deadline,'yyyy-MM-dd HH:mm')}">2026-06-25 23:59</span>
+                        </div>
+
+                        <div class="homework-requirement">
+                            作业要求：
+                            <span th:text="${homework.requirement}">
+                                请完成校园作业提交与批改系统的设计与实现。
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right-actions">
+                    <span th:if="${sub == null}" class="status status-unsubmitted">未提交</span>
+                    <span th:if="${sub != null && sub.status != 'GRADED'}" class="status status-submitted">已提交</span>
+                    <span th:if="${sub != null && sub.status == 'GRADED'}" class="status status-graded">已批改</span>
+
+                    <a class="btn detail-btn"
+                       th:href="@{/student/homework/{id}/detail(id=${homework.id})}">
+                        查看详情
+                    </a>
+
+                    <a class="btn detail-btn"
+                       th:href="@{/student/homework/{id}/upload(id=${homework.id})}">
+                        去上传作业
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const teacherFilter = document.getElementById("teacherFilter");
+    const courseFilter = document.getElementById("courseFilter");
+    const statusFilter = document.getElementById("statusFilter");
+
+    const homeworkItems = document.querySelectorAll(".homework-item");
+    const visibleCount = document.getElementById("visibleCount");
+    const filterEmpty = document.getElementById("filterEmpty");
+
+    function updateCourseOptions() {
+        const selectedTeacherId = teacherFilter.value;
+        const options = courseFilter.querySelectorAll("option");
+
+        options.forEach(function (option) {
+            if (option.value === "") {
+                option.hidden = false;
+                option.disabled = false;
+                return;
+            }
+
+            const teacherId = option.getAttribute("data-teacher-id");
+
+            if (selectedTeacherId === "" || teacherId === selectedTeacherId) {
+                option.hidden = false;
+                option.disabled = false;
+            } else {
+                option.hidden = true;
+                option.disabled = true;
+            }
+        });
+
+        const selectedOption = courseFilter.options[courseFilter.selectedIndex];
+
+        if (selectedOption && selectedOption.disabled) {
+            courseFilter.value = "";
+        }
+    }
+
+    function applyFilter() {
+        const selectedTeacherId = teacherFilter.value;
+        const selectedCourseId = courseFilter.value;
+        const selectedStatus = statusFilter.value;
+
+        let count = 0;
+
+        homeworkItems.forEach(function (item) {
+            const itemTeacherId = item.getAttribute("data-teacher-id");
+            const itemCourseId = item.getAttribute("data-course-id");
+            const itemStatus = item.getAttribute("data-status");
+
+            const teacherMatched = selectedTeacherId === "" || itemTeacherId === selectedTeacherId;
+            const courseMatched = selectedCourseId === "" || itemCourseId === selectedCourseId;
+            const statusMatched = selectedStatus === "" || itemStatus === selectedStatus;
+
+            const matched = teacherMatched && courseMatched && statusMatched;
+
+            item.style.display = matched ? "" : "none";
+
+            if (matched) {
+                count++;
+            }
+        });
+
+        visibleCount.textContent = count;
+        filterEmpty.style.display = count === 0 && homeworkItems.length > 0 ? "block" : "none";
+    }
+
+    function resetFilter() {
+        teacherFilter.value = "";
+        courseFilter.value = "";
+        statusFilter.value = "";
+        updateCourseOptions();
+        applyFilter();
+    }
+
+    teacherFilter.addEventListener("change", function () {
+        courseFilter.value = "";
+        updateCourseOptions();
+        applyFilter();
+    });
+
+    courseFilter.addEventListener("change", applyFilter);
+    statusFilter.addEventListener("change", applyFilter);
+
+    updateCourseOptions();
+    applyFilter();
+</script>
+
+</body>
+</html>

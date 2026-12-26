@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>课序 · 作业管理</title>
+<style>
+:root{--pine:#123f36;--pale:#e1efe8;--ink:#152f2a;--muted:#60736e;--paper:#faf9f4;--line:#dde4db;--sun:#e6b768;--accent:#237661;--wash:#f2f5ef}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:14px/1.6 "Inter","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+button,a,input,textarea,select{font:inherit;color:inherit}button,a{cursor:pointer;transition:background .16s,box-shadow .16s}button{border:none;background:none;padding:0}a{text-decoration:none}
+:focus-visible{outline:3px solid #ca8a20;outline-offset:3px}button:hover,a:hover{text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}.wrap{width:min(1110px,92%);margin:auto}.line,.between,.brand,.actions,.tabs,.meta,.rowtitle,.legend div{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}
+header{background:var(--pine);color:white}.nav{min-height:78px}.brand{font-size:23px;font-weight:700;letter-spacing:2px}.brand svg{width:36px}.brand small{font-size:10px;letter-spacing:2px;font-weight:500;color:#c2d8ce;border-left:1px solid #57776d;padding-left:15px}.roles{background:#092d27;border-radius:10px;padding:4px;gap:2px}.roles button{padding:7px 21px;border-radius:7px;color:#c5d7cf;font-size:13px}.roles [aria-pressed=true]{background:#f9fbf3;color:var(--pine);font-weight:600}
+.back{color:#f3f7f4;font-size:13px}.notice{color:var(--muted);font-size:12px;padding:17px 0}.notice span:before{content:'';display:inline-block;width:7px;height:7px;background:var(--accent);border-radius:50%;margin-right:8px}.notice button{white-space:nowrap}
+.heading{margin:18px 0 25px;align-items:end}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.8px;font-weight:650;line-height:1.3;margin:8px 0 10px}.kicker{color:var(--accent);font-size:12px;letter-spacing:1.4px;font-weight:700}.meta{color:var(--muted);font-size:13px;gap:10px;flex-wrap:wrap}.meta i{width:1px;height:12px;background:#c6cfc7}.primary,.outline,.soft{border-radius:8px;padding:10px 17px;font-weight:600;font-size:13px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.primary{background:var(--pine);color:white}.primary:hover{background:#245c50;text-decoration:none}.outline{border:1px solid #c8d5ca;background:white}.soft{background:var(--pale);color:var(--pine)}.soft:hover,.outline:hover{background:#d2e8dd;text-decoration:none}
+.stats{display:grid;grid-template-columns:1fr 1.2fr;gap:18px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:24px 27px;min-width:0}.card h2{font-size:17px;letter-spacing:.2px}.eyebrow{font-weight:400;font-size:12px;color:var(--muted)}
+.progress{background:var(--pine);color:white;border:none;position:relative;overflow:hidden}.progress:after{content:"";position:absolute;right:-100px;top:-115px;border:1px solid #ffffff12;width:250px;height:250px;border-radius:50%;box-shadow:0 0 0 28px #ffffff05,0 0 0 56px #ffffff05;pointer-events:none}.progress .eyebrow{color:#ccdfd6}
+.progressBody{margin:20px auto 2px;justify-content:space-around;gap:30px}.ring{border-radius:50%;display:grid;place-items:center;width:135px;aspect-ratio:1;flex-shrink:0}.ring>div{border-radius:50%;width:82%;aspect-ratio:1;background:var(--pine);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:#cce6dc}.ring b{font-size:30px;line-height:1.25;color:white;font-weight:550}
+.legend{flex:1;max-width:185px}.legend div{padding:6px 0;font-size:13px;color:#e0ede6;gap:8px}.legend i{width:9px;height:9px;border-radius:3px}.legend b{margin-left:auto;font-size:17px;color:white;font-weight:500;font-variant-numeric:tabular-nums}
+.charts{gap:24px;align-items:stretch;margin-top:21px}.mean{display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line);padding-right:22px;min-width:126px}.mean strong{font-size:36px;font-weight:550;line-height:1.4;font-variant-numeric:tabular-nums}.mean p{color:var(--muted);font-size:12px;white-space:nowrap}
+#bars{flex:1;display:grid;gap:9px}.bar{display:grid;grid-template-columns:52px 1fr 17px;align-items:center;gap:10px;font-size:12px;font-variant-numeric:tabular-nums}.bar>div{height:11px;background:#eef2ed;border-radius:4px;overflow:hidden}.bar b{display:block;height:100%;background:var(--accent);border-radius:4px}.bar:first-child b{background:#d2a451}.bar:last-child b{background:var(--pine)}
+.list{margin:19px auto 40px;padding:0;overflow:hidden}.list .top{padding:22px 26px 16px}.tabs{gap:7px;flex-wrap:wrap;padding:0 26px 19px}.tabs button{font-size:13px;color:var(--muted);padding:5px 12px;border-radius:20px}.tabs button[aria-pressed=true]{color:var(--pine);background:var(--pale);font-weight:600}input,textarea,select{border:1px solid #d0d9d1;border-radius:8px;padding:9px 12px;background:white;width:100%;min-width:0}#search{width:192px;font-size:13px}
+.entry{border-top:1px solid #e5ebe5;display:grid;grid-template-columns:1.3fr 1.3fr .9fr .6fr 105px;align-items:center;padding:13px 26px;gap:10px;min-height:66px;font-size:13px}.entry.label{background:var(--wash);min-height:0;color:var(--muted);padding-block:10px;font-size:12px}.entry>span:last-child{text-align:right}.student{font-weight:600}.student small{display:block;font-size:11px;color:var(--muted);font-weight:400;letter-spacing:1px}.entry .soft,.entry .outline{padding:6px 14px;font-size:12px}.badge{display:inline-flex;padding:3px 10px;border-radius:20px;font-size:12px;font-style:normal;color:#22654f;background:#e7f4ea}.pending{background:#fdf1d8;color:#835608}.missing{background:#eff1ee;color:#5e6a65}.empty{padding:30px;text-align:center;color:var(--muted)}
+#learner{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-bottom:36px}.bodytext{color:var(--muted);margin:12px 0 22px;line-height:1.9}.assignment{background:var(--wash);padding:17px;border-radius:10px;margin:18px 0}.grade{font-size:34px;font-weight:600;color:var(--pine);margin-top:15px}.feedback{white-space:pre-wrap;overflow-wrap:anywhere}.actions{flex-wrap:wrap;justify-content:flex-end;margin-top:22px}
+dialog{padding:26px;width:min(420px,92%);border:0;border-radius:18px;color:var(--ink);box-shadow:0 20px 70px #12241933}dialog::backdrop{background:#0c281e66}dialog label,#learner label{display:block;margin:15px 0 6px;font-size:13px;color:var(--muted)}textarea{resize:vertical;min-height:94px}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 22px;border-radius:10px;background:var(--pine);color:white;text-align:center;box-shadow:0 4px 25px #123f3626;min-width:min(300px,86vw)}
+@media(max-width:860px){.stats,#learner{grid-template-columns:1fr}.progressBody{justify-content:center}.brand small{display:none}.entry{grid-template-columns:1fr 1fr .85fr .5fr 80px}.wrap{max-width:680px}.heading{flex-wrap:wrap}}
+@media(max-width:535px){.nav{min-height:65px;gap:6px}.roles button{padding:6px 10px}.brand{gap:5px;font-size:19px}.brand svg{width:27px}.back{font-size:12px}.notice{font-size:11px;gap:7px}.notice span{max-width:72%}.heading{margin:12px 0 18px}.card{padding:19px}.list{padding:0}.list .top{padding:18px 15px 14px}.tabs{gap:1px;padding:0 8px 14px}.tabs button{padding:5px 9px;font-size:12px}.ring{width:110px}.ring b{font-size:25px}.charts{gap:14px}.mean{min-width:77px;padding-right:10px}.mean strong{font-size:26px}.mean p{font-size:11px}.bar{gap:4px;grid-template-columns:46px 1fr 12px;font-size:11px}.label,.filename{display:none}.entry{grid-template-columns:1fr 66px 30px 70px;gap:4px;padding:12px}.entry .soft,.entry .outline{padding:6px 7px}.badge{padding:3px 7px}.student{font-size:12px}#search{width:135px}.progressBody{gap:20px}.meta{font-size:12px;gap:7px}}
+</style>
+</head>
+<body>
+<header><div class="wrap between nav">
+<div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M3 7Q13 5 18 11V36Q12 30 3 31Z" fill="#d0ebbb"/><path d="M37 7Q27 5 22 11V36Q28 30 37 31Z" fill="#fff"/><path d="M11 0Q19 1 21 8Q12 9 11 0" fill="#e7bc71"/></svg>课序<small>COURSEBOOK</small></div>
+<div class="roles line"><button id="teacher" aria-pressed="true">教师端</button><button id="student" aria-pressed="false">学生端</button></div>
+<a href="../" class="back">作品集</a>
+</div></header>
+<main class="wrap">
+<div class="notice between"><span>交互演示 · 仅使用浏览器内的模拟数据，刷新后还原</span><button id="reset">↺ 重置演示</button></div>
+<div class="between heading"><div><div class="kicker">数据库系统　/　实验 01</div><h1>多表查询与数据汇总</h1><div class="meta">软件工程一班<i></i>截止时间 12 月 30 日 18:00</div></div>
+<button class="primary" id="csv"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M10 1v12M5 8l5 5 5-5M2 13v5h16v-5"/></svg>导出成绩 CSV</button></div>
+<section id="faculty">
+<div class="stats">
+<article class="card progress"><div class="between"><h2>提交进度</h2><span class="eyebrow" id="total"></span></div>
+<div class="between progressBody"><div class="ring" id="ring"><div><b id="rate"></b>提交率</div></div><div class="legend" id="legend"></div></div></article>
+<article class="card"><div class="between"><h2>成绩分布</h2><span class="eyebrow">仅统计已批改作业 · 人数</span></div>
+<div class="line charts"><div class="mean"><span class="eyebrow">班级平均分</span><strong id="mean"></strong><p id="range"></p></div><div id="bars"></div></div></article>
+</div>
+<article class="card list">
+<div class="between top"><h2>作业明细</h2><input id="search" type="search" placeholder="搜索学号或姓名" aria-label="搜索学号或姓名"></div>
+<div id="filters" class="tabs"></div>
+<div class="entry label"><span>学生 / 学号</span><span>作业文件</span><span>状态</span><span>分数</span><span>操作</span></div>
+<div id="rows"></div>
+</article>
+</section>
+<section id="learner" hidden>
+<article class="card"><div class="between"><h2>实验要求</h2><span class="eyebrow">满分 100 分</span></div>
+<p class="bodytext">关联课程表和选课表，按课程统计选课人数，保留尚未有人选修的课程。提交 SQL 脚本并标注连接方式。</p>
+<button class="outline" id="attachment">下载示例表结构</button>
+<div class="assignment">演示模式使用内置作业样例。提交后切换到教师端，即可查看和批改这份作业。</div>
+</article>
+<article class="card"><div class="between"><h2>我的作业</h2><span id="mine"></span></div><p id="identity" class="bodytext"></p>
+<div id="result"></div>
+<label for="sample">选择示例文件</label><select id="sample"><option>query.sql</option><option>query_v2.sql</option></select>
+<div class="actions"><button class="primary" id="submitWork">提交作业</button></div></article>
+</section>
+</main>
+<dialog id="gradeBox" aria-labelledby="dialogTitle"><form id="gradeForm"><h2 id="dialogTitle">作业批改</h2>
+<p id="who" class="bodytext"></p><button class="outline" type="button" id="download">下载模拟作业</button>
+<label for="score">分数（0–100 的整数）</label><input id="score" type="number" min="0" max="100" step="1" required>
+<label for="comment">评语</label><textarea id="comment" maxlength="160" placeholder="写下反馈与改进建议"></textarea>
+<div class="actions"><button class="outline" id="cancel" type="button">取消</button><button class="primary" type="submit">保存批改</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const states=['已批改','待批改','未提交'];
+const tags=['','pending','missing'];
+const colors=['#a2d7b3','#efc276','#50736a'];
+const original=[null,92,undefined,86,73,89,65,98,57,undefined,81,null];
+const sql='SELECT c.id, COUNT(e.student_id) AS enrolled\nFROM course c LEFT JOIN enrollment e ON c.id=e.course_id\nGROUP BY c.id;\n';
+let data,current,filter,isStudent,timer;
+function init(){
+  data=original.map((score,i)=>({id:'S'+String(i+1).padStart(3,'0'),name:'示例同学 '+String(i+1).padStart(2,'0'),file:score===null?'':'query.sql',score:score??null,comment:''}));
+  current=0; $('sample').selectedIndex=0; switchRole(false)
+}
+function note(msg){clearTimeout(timer);$('toast').textContent=msg;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,2600)}
+function status(r){return !r.file?2:r.score===null?1:0}
+function badge(r){return '<i class="badge '+tags[status(r)]+'">'+states[status(r)]+'</i>'}
+function switchRole(toStudent){
+  isStudent=toStudent;
+  $('faculty').hidden=$('csv').hidden=toStudent;
+  $('learner').hidden=!toStudent;
+  $('teacher').setAttribute('aria-pressed',String(!toStudent));
+  $('student').setAttribute('aria-pressed',String(toStudent));
+  $('search').value='';filter=-1;render();
+}
+function render(){
+  if(isStudent){
+    const r=data[current];
+    $('identity').textContent=r.name+' · '+r.id;
+    $('mine').innerHTML=badge(r);
+    $('result').innerHTML=r.file?'<strong>'+r.file+'</strong>':'';
+    if(r.score!==null){
+      $('result').insertAdjacentHTML('beforeend','<div class="grade">'+r.score+' 分</div><p class="feedback"></p>');
+      $('result').querySelector('p').textContent=r.comment||'暂无评语';
+    }
+    $('submitWork').textContent=r.file?'重新提交':'提交作业';return
+  }
+  const counts=states.map((_,i)=>data.filter(r=>status(r)===i).length);
+  const total=data.length,done=counts[0]*100/total,submitted=100-counts[2]*100/total;
+  $('total').textContent='应交 '+total+' 份';
+  $('rate').textContent=Math.round(submitted)+'%';
+  $('ring').style.background='conic-gradient('+colors[0]+' '+done+'%, '+colors[1]+' '+done+'% '+submitted+'%, '+colors[2]+' '+submitted+'%)';
+  $('legend').innerHTML=states.map((s,i)=>'<div><i style="background:'+colors[i]+'"></i>'+s+'<b>'+counts[i]+'</b></div>').join('');
+  const scores=data.filter(r=>status(r)===0).map(r=>r.score);
+  $('mean').textContent=scores.length?(scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(1):'—';
+  $('range').textContent=scores.length?'最高 '+Math.max(...scores)+' · 最低 '+Math.min(...scores):'暂无成绩';
+  const groups=[[0,59],[60,69],[70,79],[80,89],[90,100]];
+  const hits=groups.map(([a,b])=>scores.filter(s=>s>=a&&s<=b).length);
+  $('bars').innerHTML=groups.map(([a,b],i)=>'<div class="bar"><span>'+a+'–'+b+'</span><div><b style="width:'+100*hits[i]/Math.max(1,...hits)+'%"></b></div><span>'+hits[i]+'</span></div>').join('');
+  $('filters').innerHTML=['全部',...states].map((s,i)=>'<button aria-pressed="'+(filter===i-1)+'" data-state="'+(i-1)+'">'+s+' '+(i?counts[i-1]:total)+'</button>').join('');
+  rows()
+}
+function rows(){
+  const q=$('search').value.trim().toLowerCase();
+  $('rows').innerHTML=data.map((r,i)=>{
+    if((filter!==-1&&status(r)!==filter)||!(r.id+r.name).toLowerCase().includes(q))return '';
+    return '<div class="entry"><span class="student">'+r.name+'<small>'+r.id+'</small></span><span class="filename">'+(r.file||'—')+'</span><span>'+badge(r)+'</span><strong>'+(r.score??'—')+'</strong><span><button class="'+(r.score===null?'soft':'outline')+'" data-idx="'+i+'">'+['查看批改','去批改','模拟提交'][status(r)]+'</button></span></div>'
+  }).join('')||'<p class="empty">没有符合条件的作业</p>'
+}
+function save(name,text,type='text/plain'){
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+$('teacher').onclick=()=>switchRole(false);
+$('student').onclick=()=>switchRole(true);
+$('reset').onclick=()=>{init();note('已恢复初始演示数据')};
+$('search').oninput=rows;
+$('filters').onclick=e=>{if(e.target.dataset.state!==undefined){filter=Number(e.target.dataset.state);render()}};
+$('rows').onclick=e=>{
+  if(e.target.dataset.idx===undefined)return;
+  current=Number(e.target.dataset.idx);const r=data[current];
+  if(!r.file){switchRole(true);return}
+  $('who').textContent=r.name+' · '+r.id+' · '+r.file;
+  $('score').value=r.score??'';$('comment').value=r.comment;
+  $('gradeBox').showModal();$('score').focus()
+};
+$('cancel').onclick=()=>$('gradeBox').close();
+$('gradeForm').onsubmit=e=>{
+  e.preventDefault();const mark=Number($('score').value);
+  if(!Number.isInteger(mark)||mark<0||mark>100)return;
+  data[current].score=mark;data[current].comment=$('comment').value.trim();$('gradeBox').close();render();note('批改已保存，可切换至学生端查看')
+};
+$('submitWork').onclick=()=>{
+  const r=data[current];
+  if(r.file&&!confirm('重新提交将覆盖上次作业并清除原批改，确认继续？'))return;
+  r.file=$('sample').selectedIndex===1?'query_v2.sql':'query.sql';r.score=null;r.comment='';render();note('已提交，切换至教师端可批改')
+};
+$('csv').onclick=()=>save('course-results.csv','\uFEFF学号,姓名,状态,成绩\r\n'+data.map(r=>[r.id,r.name,states[status(r)],r.score??''].join(',')).join('\r\n'),'text/csv');
+$('download').onclick=()=>save(data[current].file,sql);
+$('attachment').onclick=()=>save('schema.sql','CREATE TABLE course (id INT PRIMARY KEY);\nCREATE TABLE enrollment (course_id INT, student_id INT);\n');
+init();
+</script>
+</body>
+</html>

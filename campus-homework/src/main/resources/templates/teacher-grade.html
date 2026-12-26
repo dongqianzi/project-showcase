@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>批改作业 - 校园作业提交与批改系统</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #eef5ff;
+            color: #0f172a;
+        }
+
+        .topbar {
+            height: 72px;
+            background: linear-gradient(135deg, #0f172a, #1e40af);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 56px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-info {
+            font-size: 15px;
+            color: #dbeafe;
+        }
+
+        .logout-btn {
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+
+        .container {
+            width: 860px;
+            margin: 42px auto;
+        }
+
+        .grade-card {
+            background: white;
+            border-radius: 24px;
+            padding: 38px;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.10);
+            border: 1px solid #dbeafe;
+        }
+
+        h1 {
+            font-size: 30px;
+            color: #1e3a8a;
+            margin-bottom: 24px;
+        }
+
+        .info-box {
+            background: #f8fbff;
+            border: 1px solid #dbeafe;
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 26px;
+            color: #334155;
+            line-height: 1.9;
+        }
+
+        .info-row {
+            margin-bottom: 4px;
+        }
+
+        .label {
+            font-weight: 700;
+            color: #0f172a;
+            margin-right: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 9px;
+            font-size: 15px;
+        }
+
+        input[type="number"],
+        textarea {
+            width: 100%;
+            border-radius: 14px;
+            border: 1px solid #cbd5e1;
+            padding: 12px 14px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+        }
+
+        input[type="number"] {
+            width: 220px;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+            line-height: 1.8;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        .btn {
+            border: none;
+            border-radius: 14px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #2563eb, #0284c7);
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            white-space: nowrap;
+            transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover {
+            opacity: 0.94;
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+        }
+
+        .btn:active {
+            background: linear-gradient(135deg, #7c3aed, #9333ea);
+            transform: scale(0.96);
+        }
+
+        .btn-secondary {
+            background: #64748b;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 26px;
+        }
+    </style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+
+<div class="topbar">
+    <div class="logo">课序 · 作业管理</div>
+
+    <div class="top-actions">
+        <div class="user-info">
+            当前用户：<span th:text="${user.realName}">王老师</span>（教师）
+        </div>
+        <a class="logout-btn" href="/logout">退出登录</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="grade-card">
+        <h1>批改作业</h1>
+
+        <div class="info-box">
+            <div class="info-row">
+                <span class="label">作业名称：</span>
+                <span th:text="${homework == null ? '-' : homework.title}">线程池代码</span>
+            </div>
+
+            <div class="info-row">
+                <span class="label">学生姓名：</span>
+                <span th:text="${student == null ? '-' : student.realName}">赵六</span>
+            </div>
+
+            <div class="info-row">
+                <span class="label">提交文件：</span>
+                <span th:text="${submission.fileName}">作业.docx</span>
+            </div>
+
+            <div class="info-row">
+                <span class="label">提交时间：</span>
+                <span th:text="${#temporals.format(submission.submitTime,'yyyy-MM-dd HH:mm')}">2026-06-23 01:00</span>
+            </div>
+        </div>
+
+        <form th:action="@{/teacher/submission/grade/{id}(id=${submission.id})}" method="post">
+            <div class="form-group">
+                <label>分数，0—100 分</label>
+                <input type="number"
+                       name="score"
+                       min="0"
+                       max="100"
+                       th:value="${submission.score == null ? 0 : submission.score}"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>教师评语</label>
+                <textarea name="comment"
+                          placeholder="请输入教师评语"
+                          th:text="${submission.comment == null ? '' : submission.comment}"
+                          required></textarea>
+            </div>
+
+            <div class="button-row">
+                <button type="submit" class="btn">保存批改结果</button>
+
+                <a class="btn btn-secondary"
+                   th:href="@{/teacher/homework/{id}/submissions(id=${submission.homeworkId})}">
+                    返回提交列表
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

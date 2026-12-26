@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>发布新作业 - 校园作业提交与批改系统</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #eef5ff;
+            color: #0f172a;
+        }
+
+        .topbar {
+            height: 72px;
+            background: linear-gradient(135deg, #15163f, #4338ca);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 56px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-info {
+            font-size: 15px;
+            color: #dbeafe;
+        }
+
+        .logout-btn {
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            transition: background 0.12s ease, transform 0.12s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .logout-btn:active {
+            background: linear-gradient(135deg, #7c3aed, #9333ea);
+            transform: scale(0.96);
+        }
+
+        .container {
+            width: 860px;
+            margin: 42px auto;
+        }
+
+        .header-card {
+            background: linear-gradient(135deg, #3730a3, #6d28d9, #2563eb);
+            color: white;
+            border-radius: 24px;
+            padding: 34px 38px;
+            box-shadow: 0 16px 40px rgba(30, 64, 175, 0.22);
+            margin-bottom: 26px;
+        }
+
+        .header-card h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .header-card p {
+            color: #dbeafe;
+            line-height: 1.8;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 22px;
+            padding: 32px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+            border: 1px solid #dbeafe;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 9px;
+            font-size: 15px;
+        }
+
+        input[type="text"],
+        input[type="datetime-local"],
+        input[type="file"],
+        select,
+        textarea {
+            width: 100%;
+            border-radius: 14px;
+            border: 1px solid #cbd5e1;
+            padding: 12px 14px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+        }
+
+        textarea {
+            min-height: 160px;
+            resize: vertical;
+            line-height: 1.8;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        .tip {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e3a8a;
+            border-radius: 14px;
+            padding: 14px;
+            line-height: 1.8;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .warning-tip {
+            background: #fff7ed;
+            border-color: #fed7aa;
+            color: #9a3412;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 14px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            white-space: nowrap;
+            transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+        .back-row {
+    margin: -6px 0 18px 0;
+}
+
+.back-btn {
+    background: #64748b;
+    padding: 10px 16px;
+    border-radius: 12px;
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+    transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.back-btn:hover {
+    background: #475569;
+}
+
+.back-btn:active {
+    background: linear-gradient(135deg, #7c3aed, #9333ea);
+    transform: scale(0.96);
+}
+        }
+
+        .btn:hover {
+            opacity: 0.94;
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+        }
+
+        .btn:active {
+            background: linear-gradient(135deg, #7c3aed, #9333ea);
+            transform: scale(0.96);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+        }
+
+        .btn-secondary {
+            background: #64748b;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+    </style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+
+<div class="topbar">
+    <div class="logo">课序 · 作业管理</div>
+
+    <div class="top-actions">
+        <div class="user-info">
+            当前用户：<span th:text="${user.realName}">王老师</span>（教师）
+        </div>
+        <a class="logout-btn" href="/logout">退出登录</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="header-card">
+        <h1>发布新作业</h1>
+        <p>
+            教师发布作业时，需要先选择课程。学生端之后可以按照教师、课程查看对应作业。
+        </p>
+  </div>
+
+    <div class="back-row">
+        <a href="/teacher/home" class="back-btn">返回教师首页</a>
+    </div>
+
+    <div class="form-card">
+        <div class="tip" th:if="${!#lists.isEmpty(courseList)}">
+            请选择本次作业所属课程。发布后，该作业会显示在对应课程下。
+        </div>
+
+        <div class="tip warning-tip" th:if="${#lists.isEmpty(courseList)}">
+            当前还没有课程，请先进入“课程管理”添加课程，然后再发布作业。
+        </div>
+
+        <form action="/teacher/homework/publish" method="post" enctype="multipart/form-data"
+              th:if="${!#lists.isEmpty(courseList)}">
+
+            <div class="form-group">
+                <label>所属课程</label>
+                <select name="courseId" required>
+                    <option value="">请选择课程</option>
+                    <option th:each="course : ${courseList}"
+                            th:value="${course.id}"
+                            th:text="${course.courseName + '（' + course.className + '）'}">
+                        网络编程（计科一班）
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>作业标题</label>
+                <input type="text" name="title" placeholder="例如：网络编程课程设计报告" required>
+            </div>
+
+            <div class="form-group">
+                <label>作业要求</label>
+                <textarea name="requirement" placeholder="请输入作业要求、提交规范、评分说明等内容" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>截止时间</label>
+                <input type="datetime-local" name="deadline" required>
+            </div>
+
+            <div class="form-group">
+                <label>教师附件</label>
+                <input type="file" name="file">
+            </div>
+
+            <div class="button-row">
+                <button type="submit" class="btn">发布作业</button>
+                <a href="/teacher/home" class="btn btn-secondary">返回教师首页</a>
+                <a href="/teacher/courses" class="btn btn-secondary">课程管理</a>
+            </div>
+        </form>
+
+        <div class="button-row" th:if="${#lists.isEmpty(courseList)}">
+            <a href="/teacher/courses" class="btn">去添加课程</a>
+            <a href="/teacher/home" class="btn btn-secondary">返回教师首页</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

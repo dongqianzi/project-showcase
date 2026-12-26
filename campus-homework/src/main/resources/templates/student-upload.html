@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>上传作业 - 校园作业提交与批改系统</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #eef5ff;
+            color: #0f172a;
+        }
+
+        .topbar {
+            height: 72px;
+            background: linear-gradient(135deg, #0f172a, #1e40af);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 56px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-info {
+            font-size: 15px;
+            color: #dbeafe;
+        }
+
+        .logout-btn {
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .container {
+            width: 980px;
+            margin: 42px auto;
+        }
+
+        .header-card {
+            background: linear-gradient(135deg, #2563eb, #0284c7);
+            color: white;
+            border-radius: 24px;
+            padding: 34px 38px;
+            box-shadow: 0 16px 40px rgba(37, 99, 235, 0.22);
+            margin-bottom: 26px;
+        }
+
+        .header-card h1 {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .header-card p {
+            color: #dbeafe;
+            line-height: 1.8;
+        }
+
+        .upload-card {
+            background: white;
+            border-radius: 24px;
+            padding: 38px;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.10);
+            border: 1px dashed #93c5fd;
+        }
+
+        .upload-card h2 {
+            font-size: 28px;
+            color: #1e3a8a;
+            margin-bottom: 24px;
+        }
+
+        .current-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 24px;
+            color: #334155;
+            line-height: 1.8;
+        }
+
+        .file-input {
+            width: 100%;
+            border-radius: 16px;
+            border: 1px solid #cbd5e1;
+            padding: 18px;
+            font-size: 16px;
+            background: white;
+            margin-bottom: 24px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 14px;
+            padding: 12px 22px;
+            background: linear-gradient(135deg, #2563eb, #0284c7);
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .btn-secondary {
+            background: #64748b;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+    </style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+
+<div class="topbar">
+    <div class="logo">课序 · 作业管理</div>
+
+    <div class="top-actions">
+        <div class="user-info">
+            当前用户：<span th:text="${user.realName}">张三</span>（学生）
+        </div>
+        <a class="logout-btn" href="/logout">退出登录</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="header-card">
+        <h1 th:text="${homework.title}">网络编程上机作业</h1>
+        <p>
+            请在本页面选择作业文件并提交。重复提交会覆盖原提交记录，并重新进入待批改状态。
+        </p>
+    </div>
+
+    <div class="upload-card">
+        <h2>上传作业文件</h2>
+
+        <div class="current-box">
+            <div>
+                <strong>截止时间：</strong>
+                <span th:text="${#temporals.format(homework.deadline,'yyyy-MM-dd HH:mm')}">2026-07-10 12:00</span>
+            </div>
+
+            <div>
+                <strong>当前提交文件：</strong>
+                <span th:text="${submission == null ? '暂未提交' : submission.fileName}">
+                    暂未提交
+                </span>
+            </div>
+
+            <div>
+                <strong>当前提交状态：</strong>
+                <span th:if="${submission == null}">未提交</span>
+                <span th:if="${submission != null && submission.status != 'GRADED'}">已提交</span>
+                <span th:if="${submission != null && submission.status == 'GRADED'}">已批改，重新上传后将变为待批改</span>
+            </div>
+        </div>
+
+        <form th:action="@{/student/homework/{id}/upload(id=${homework.id})}"
+              method="post"
+              enctype="multipart/form-data">
+
+            <input class="file-input" type="file" name="file" required>
+
+            <div class="button-row">
+                <button type="submit" class="btn">提交作业</button>
+
+                <a class="btn btn-secondary"
+                   th:href="@{/student/homework/{id}/detail(id=${homework.id})}">
+                    返回详情
+                </a>
+
+                <a class="btn btn-secondary" href="/student/home">
+                    返回首页
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

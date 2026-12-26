@@ -1,0 +1,4 @@
+*
+!target/
+target/*
+!target/campus-homework-system-1.0.0.jar

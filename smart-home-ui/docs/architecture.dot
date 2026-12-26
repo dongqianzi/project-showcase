@@ -1,0 +1,17 @@
+digraph nest {
+ graph [bgcolor="#f4f6fc",pad=0.32,rankdir=TB,nodesep=0.4,ranksep=0.48]
+ node [shape=box,style="rounded,filled",fontname="Noto Sans CJK SC",fontsize=13,color="#b8c9f7",fontcolor="#21355d",fillcolor="white",margin="0.22,0.15"]
+ edge [color="#6388cf",arrowsize=0.7]
+ vite [label="Vite   /   两个独立入口",fillcolor="#2947a0",fontcolor="white"]
+ dash [label="演示端   ·   Vue 3 Dashboard",fillcolor="#e0eaff"]
+ core [label="model.js   ·   设备、场景与功率"]
+ timer [label="定时检查与操作记录"]
+ storage [label="浏览器本地存储"]
+ admin [label="管理端   ·   Vue Router / Pinia"]
+ proxy [label="Axios   /   同源代理"]
+ remote [label="外部 API   ·   待接入"]
+ vite -> {dash admin}
+ dash -> {core timer}
+ {core timer} -> storage
+ admin -> proxy -> remote [style=dashed]
+}

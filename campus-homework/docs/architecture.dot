@@ -1,0 +1,17 @@
+digraph campus {
+ graph [bgcolor="#f4f8f6",pad=0.32,rankdir=TB,nodesep=0.40,ranksep=0.48]
+ node [shape=box,style="rounded,filled",fontname="Noto Sans CJK SC",fontsize=13,color="#b9d4c7",fontcolor="#194038",fillcolor="white",margin="0.22,0.15"]
+ edge [color="#629888",arrowsize=0.7]
+ web [label="教师与学生浏览器   /   Thymeleaf",fillcolor="#14493f",fontcolor="white"]
+ session [label="Spring MVC   ·   会话与角色校验"]
+ service [label="控制器   /   课程班级、作业、提交、评分、日志",fillcolor="#ddf1e4"]
+ jpa [label="Spring Data JPA"]
+ disk [label="UUID 文件名\n本地附件目录"]
+ poi [label="Apache POI  /  ZIP\n名册、成绩和提交包"]
+ h2 [label="演示库\nH2 内存"]
+ sql [label="默认配置\nSQL Server"]
+ web -> session -> service
+ service -> {jpa disk poi}
+ jpa -> h2
+ jpa -> sql [style=dashed]
+}

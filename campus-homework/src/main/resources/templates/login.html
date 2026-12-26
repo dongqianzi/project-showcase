@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>校园作业提交与批改系统</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/studio.css">
+</head><body class="sign">
+<main class="login-container">
+<section class="art"><span class="brand">课序</span><h1>课程作业<br>与学习反馈</h1><p>发布课程任务，提交作业，查看每一次反馈。</p></section>
+<section><h2>登录工作台</h2><p>教师使用账号，学生使用学号。</p>
+<form action="/login" method="post">
+<label>账号<input name="username" autocomplete="username" placeholder="账号或学号" required></label>
+<label>密码<input name="password" autocomplete="current-password" type="password" required></label>
+<p role="alert" th:if="${error}" th:text="${error}"></p><button class="login-btn">登录</button>
+</form></section></main></body></html>

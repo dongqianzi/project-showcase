@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>课程管理 - 校园作业提交与批改系统</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #eef5ff;
+            color: #0f172a;
+        }
+
+        .topbar {
+            height: 72px;
+            background: linear-gradient(135deg, #15163f, #4338ca);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 56px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-info {
+            font-size: 15px;
+            color: #dbeafe;
+        }
+
+        .logout-btn {
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            transition: background 0.12s ease, transform 0.12s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .logout-btn:active {
+            background: linear-gradient(135deg, #7c3aed, #9333ea);
+            transform: scale(0.96);
+        }
+
+        .container {
+            width: 1380px;
+            margin: 34px auto;
+        }
+
+        .header-card {
+            background: linear-gradient(135deg, #3730a3, #6d28d9, #2563eb);
+            color: white;
+            border-radius: 24px;
+            padding: 30px 38px;
+            box-shadow: 0 16px 40px rgba(30, 64, 175, 0.22);
+            margin-bottom: 24px;
+        }
+
+        .header-card h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .header-card p {
+            color: #dbeafe;
+            line-height: 1.8;
+        }
+
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 560px minmax(0, 1fr);
+            gap: 28px;
+            align-items: start;
+        }
+
+        .function-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+            border: 1px solid #dbeafe;
+        }
+
+        .panel h2 {
+            font-size: 20px;
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+
+        .tip {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e3a8a;
+            border-radius: 14px;
+            padding: 12px;
+            line-height: 1.7;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .danger-tip {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #9a3412;
+        }
+
+        .form-group {
+            margin-bottom: 13px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            padding: 10px 12px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        .btn {
+            border: none;
+            border-radius: 12px;
+            padding: 10px 16px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            white-space: nowrap;
+            transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+        .back-row {
+    margin: -6px 0 18px 0;
+}
+
+.back-btn {
+    background: #64748b;
+    padding: 10px 16px;
+    border-radius: 12px;
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+    transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.back-btn:hover {
+    background: #475569;
+}
+
+.back-btn:active {
+    background: linear-gradient(135deg, #7c3aed, #9333ea);
+    transform: scale(0.96);
+}
+        }
+
+        .btn:hover {
+            opacity: 0.94;
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+        }
+
+        .btn:active {
+            background: linear-gradient(135deg, #7c3aed, #9333ea);
+            transform: scale(0.96);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+        }
+
+        .btn-secondary {
+            background: #64748b;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc2626, #f97316);
+        }
+
+        .button-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .button-row .btn {
+            flex: 1;
+        }
+
+        .table-card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+            border: 1px solid #dbeafe;
+            overflow: hidden;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .table-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .table-tools {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .count-tag {
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 13px;
+        }
+
+        .table-scroll {
+            max-height: 640px;
+            overflow: auto;
+            border-radius: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 720px;
+        }
+
+        th {
+            text-align: left;
+            color: #475569;
+            font-size: 14px;
+            padding: 14px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        td {
+            padding: 14px 10px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #334155;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 13px;
+        }
+
+        .small-form {
+            display: inline;
+        }
+
+        .select-box {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .desc-text {
+            max-width: 220px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: #64748b;
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                width: 94%;
+            }
+
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .function-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .table-header {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+
+<div class="topbar">
+    <div class="logo">课序 · 作业管理</div>
+
+    <div class="top-actions">
+        <div class="user-info">
+            当前用户：<span th:text="${user.realName}">王老师</span>（教师）
+        </div>
+        <a class="logout-btn" href="/logout">退出登录</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="header-card">
+        <h1>课程管理</h1>
+        <p>
+            教师可以在此添加、批量添加、删除课程。删除课程时，系统会同步删除该课程下的作业和学生提交记录。
+        </p>
+</div>
+
+    <div class="back-row">
+        <a href="/teacher/home" class="back-btn">返回教师首页</a>
+    </div>
+
+    <div class="dashboard-layout">
+        <div class="function-grid">
+            <div class="panel">
+                <h2>单个添加课程</h2>
+
+                <form action="/teacher/courses/add" method="post">
+                    <div class="form-group">
+                        <label>课程名称</label>
+                        <input type="text" name="courseName" placeholder="例如：网络编程" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>对应班级</label>
+                        <input type="text" name="className" placeholder="例如：计科一班" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>课程说明</label>
+                        <textarea name="description" placeholder="例如：网络编程课程设计相关作业"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">添加课程</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>批量添加课程</h2>
+
+                <div class="tip">
+                    每行一门课程，格式为：<br>
+                    <strong>课程名称,对应班级,课程说明</strong><br>
+                    课程说明可以不写。
+                </div>
+
+                <form action="/teacher/courses/batch" method="post">
+                    <div class="form-group">
+                        <label>批量课程信息</label>
+                        <textarea name="batchText" placeholder="网络编程,计科一班,网络编程课程设计
+Java程序设计,计科二班,Java课程作业
+数据库原理,计科一班,数据库课程实验" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">批量添加</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>操作提示</h2>
+
+                <div class="tip danger-tip">
+                    删除课程会同步删除该课程下的所有作业和学生提交记录。建议只在测试数据或误添加课程时使用。
+                </div>
+
+                <div class="tip">
+                    发布作业时需要先选择课程，学生端可以按照老师和课程筛选作业。
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>页面导航</h2>
+
+                <div class="tip">
+                    添加课程后，可以返回教师首页发布新作业，并将作业绑定到对应课程下。
+                </div>
+
+                <div class="button-row">
+                    <a href="/teacher/home" class="btn btn-secondary">返回教师首页</a>
+                    <a href="/teacher/homework/publish" class="btn">发布新作业</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <form id="batchDeleteForm" action="/teacher/courses/delete-batch" method="post"
+                  onsubmit="return confirmBatchDelete();">
+
+                <div class="table-header">
+                    <div class="table-title">课程列表</div>
+
+                    <div class="table-tools">
+                        <div class="count-tag">
+                            共 <span th:text="${#lists.size(courseList)}">0</span> 门课程
+                        </div>
+
+                        <button type="submit" class="btn btn-danger">批量删除</button>
+                    </div>
+                </div>
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>
+                                <input type="checkbox" class="select-box" id="selectAll" onclick="toggleSelectAll()">
+                            </th>
+                            <th>课程名称</th>
+                            <th>对应班级</th>
+                            <th>课程说明</th>
+                            <th>创建时间</th>
+                            <th>操作</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        <tr th:each="course : ${courseList}">
+                            <td>
+                                <input type="checkbox"
+                                       class="select-box course-check"
+                                       name="courseIds"
+                                       th:value="${course.id}">
+                            </td>
+
+                            <td>
+                                <span class="tag" th:text="${course.courseName}">网络编程</span>
+                            </td>
+
+                            <td th:text="${course.className}">计科一班</td>
+
+                            <td>
+                                <div class="desc-text" th:text="${course.description}">
+                                    网络编程课程设计相关作业
+                                </div>
+                            </td>
+
+                            <td th:text="${#temporals.format(course.createTime,'yyyy-MM-dd HH:mm')}">2026-06-22 20:00</td>
+
+                            <td>
+                                <button type="submit"
+                                        class="btn btn-danger"
+                                        th:form="'deleteCourseForm_' + ${course.id}">
+                                    删除
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(courseList)}">
+                            <td colspan="6">暂无课程，请先添加课程。</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </form>
+
+            <form th:each="course : ${courseList}"
+                  th:id="'deleteCourseForm_' + ${course.id}"
+                  class="small-form"
+                  action="/teacher/courses/delete"
+                  method="post"
+                  onsubmit="return confirm('确定删除该课程吗？该课程下的作业和提交记录也会被删除。');">
+                <input type="hidden" name="courseId" th:value="${course.id}">
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleSelectAll() {
+        const selectAll = document.getElementById("selectAll");
+        const checks = document.querySelectorAll(".course-check");
+
+        checks.forEach(function (check) {
+            check.checked = selectAll.checked;
+        });
+    }
+
+    function confirmBatchDelete() {
+        const checked = document.querySelectorAll(".course-check:checked");
+
+        if (checked.length === 0) {
+            alert("请先勾选要删除的课程。");
+            return false;
+        }
+
+        return confirm("确定批量删除已勾选的 " + checked.length + " 门课程吗？课程下的作业和提交记录也会被删除。");
+    }
+</script>
+
+</body>
+</html>

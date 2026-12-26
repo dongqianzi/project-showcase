@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>作业详情 - 校园作业提交与批改系统</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #eef5ff;
+            color: #0f172a;
+        }
+
+        .topbar {
+            height: 72px;
+            background: linear-gradient(135deg, #0f172a, #1e40af);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 56px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-info {
+            font-size: 15px;
+            color: #dbeafe;
+        }
+
+        .logout-btn {
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .container {
+            width: 980px;
+            margin: 42px auto;
+        }
+
+        .detail-card {
+            background: white;
+            border-radius: 24px;
+            padding: 38px;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.10);
+            border: 1px solid #dbeafe;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 34px;
+            color: #1e3a8a;
+            margin-bottom: 24px;
+        }
+
+        .info-row {
+            margin-bottom: 18px;
+            font-size: 17px;
+            color: #334155;
+            line-height: 1.9;
+        }
+
+        .label {
+            font-weight: 700;
+            color: #0f172a;
+            margin-right: 8px;
+        }
+
+        .requirement-box {
+            margin-top: 18px;
+            line-height: 2;
+            font-size: 17px;
+            color: #334155;
+            white-space: pre-wrap;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 14px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #2563eb, #0284c7);
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            white-space: nowrap;
+            transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover {
+            opacity: 0.94;
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+        }
+
+        .btn:active {
+            background: linear-gradient(135deg, #7c3aed, #9333ea);
+            transform: scale(0.96);
+        }
+
+        .btn-secondary {
+            background: #64748b;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 24px;
+            padding: 32px 38px;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+            border: 1px solid #dbeafe;
+        }
+
+        .result-card h2 {
+            font-size: 26px;
+            color: #1e3a8a;
+            margin-bottom: 20px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+        }
+
+        .status-unsubmitted {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .status-submitted {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .status-graded {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .comment-box {
+            margin-top: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 16px;
+            color: #334155;
+            line-height: 1.8;
+            min-height: 70px;
+        }
+    </style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+
+<div class="topbar">
+    <div class="logo">课序 · 作业管理</div>
+
+    <div class="top-actions">
+        <div class="user-info">
+            当前用户：<span th:text="${user.realName}">张三</span>（学生）
+        </div>
+        <a class="logout-btn" href="/logout">退出登录</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="detail-card">
+        <h1 th:text="${homework.title}">网络编程上机作业</h1>
+
+        <div class="info-row">
+            <span class="label">截止时间：</span>
+            <span th:text="${#temporals.format(homework.deadline,'yyyy-MM-dd HH:mm')}">2026-07-10 12:00</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">作业附件：</span>
+
+            <a th:if="${homework.attachmentName != null}"
+               class="btn"
+               th:href="@{/student/homework/{id}/attachment(id=${homework.id})}">
+                下载教师附件
+            </a>
+
+            <span th:if="${homework.attachmentName != null}"
+                  th:text="${homework.attachmentName}">
+                网络编程_第1章网络基础_QA.docx
+            </span>
+
+            <span th:if="${homework.attachmentName == null}">
+                暂无附件
+            </span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">作业要求：</span>
+        </div>
+
+        <div class="requirement-box" th:text="${homework.requirement}">
+            上机作业1：通过Socket获取服务器当前时间，并将其转换为自1970年以来的毫秒数。
+        </div>
+
+        <div class="button-row">
+            <a class="btn" th:href="@{/student/homework/{id}/upload(id=${homework.id})}">
+                去上传作业
+            </a>
+            <a class="btn btn-secondary" href="/student/home">返回首页</a>
+        </div>
+    </div>
+
+    <div class="result-card">
+        <h2>我的提交与批改结果</h2>
+
+        <div class="info-row">
+            <span class="label">提交状态：</span>
+
+            <span th:if="${submission == null}" class="status status-unsubmitted">未提交</span>
+            <span th:if="${submission != null && submission.status != 'GRADED'}" class="status status-submitted">已提交</span>
+            <span th:if="${submission != null && submission.status == 'GRADED'}" class="status status-graded">已批改</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">提交文件：</span>
+            <span th:text="${submission == null ? '-' : submission.fileName}">-</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">提交时间：</span>
+            <span th:text="${submission == null ? '-' : #temporals.format(submission.submitTime,'yyyy-MM-dd HH:mm')}">-</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">教师评分：</span>
+            <span th:text="${submission == null || submission.score == null ? '-' : submission.score}">-</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">教师评语：</span>
+            <div class="comment-box"
+                 th:text="${submission == null || submission.comment == null ? '暂无评语' : submission.comment}">
+                暂无评语
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

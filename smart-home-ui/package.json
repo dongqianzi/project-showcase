@@ -1,0 +1,22 @@
+{
+  "name": "nest-showcase",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite demo",
+    "build": "npm run build:demo",
+    "preview": "vite preview demo --outDir ../dist-demo",
+    "demo": "vite demo",
+    "build:demo": "vite build demo --base ./ --outDir ../dist-demo --emptyOutDir",
+    "test": "node --test demo/model.test.js"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
+    "vue": "^3.5.41"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.8",
+    "vite": "^8.2.2"
+  }
+}

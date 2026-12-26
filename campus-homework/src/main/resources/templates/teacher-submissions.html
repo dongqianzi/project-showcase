@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>提交情况 - 校园作业提交与批改系统</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f0f3ff;
+            color: #0f172a;
+        }
+
+        .topbar {
+            height: 72px;
+            background: linear-gradient(135deg, #15163f, #4338ca);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 56px;
+            box-shadow: 0 8px 24px rgba(67, 56, 202, 0.20);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-info {
+            font-size: 15px;
+            color: #e0e7ff;
+        }
+
+        .logout-btn {
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+
+        .container {
+            width: 1180px;
+            margin: 38px auto;
+        }
+
+        .header-card {
+            background: linear-gradient(135deg, #3730a3, #6d28d9, #2563eb);
+            color: white;
+            border-radius: 24px;
+            padding: 34px 38px;
+            box-shadow: 0 18px 46px rgba(109, 40, 217, 0.22);
+            margin-bottom: 22px;
+        }
+
+        .header-card h1 {
+            font-size: 30px;
+            margin-bottom: 16px;
+        }
+
+        .header-card p {
+            line-height: 1.8;
+            color: #e0e7ff;
+            font-size: 16px;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 12px;
+            padding: 10px 16px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover {
+            opacity: 0.94;
+            box-shadow: 0 8px 18px rgba(79, 70, 229, 0.24);
+        }
+
+        .btn:active {
+            background: linear-gradient(135deg, #7c3aed, #9333ea);
+            transform: scale(0.96);
+        }
+
+        .btn-secondary {
+            background: #64748b;
+        }
+
+        .btn-small {
+            padding: 8px 13px;
+            font-size: 13px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 12px 30px rgba(67, 56, 202, 0.08);
+            border: 1px solid #ddd6fe;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            color: #3730a3;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .stat-unit {
+            font-size: 14px;
+            color: #64748b;
+            margin-left: 3px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 12px 32px rgba(67, 56, 202, 0.08);
+            border: 1px solid #ddd6fe;
+        }
+
+        .filter-card {
+            margin-bottom: 20px;
+        }
+
+        .filter-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #1e1b4b;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 14px;
+            align-items: end;
+        }
+
+        .filter-item label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 7px;
+        }
+
+        .filter-item input,
+        .filter-item select {
+            width: 100%;
+            height: 40px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            padding: 0 12px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+        }
+
+        .filter-item input:focus,
+        .filter-item select:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+        }
+
+        .filter-actions {
+            margin-top: 14px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .count-text {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1120px;
+        }
+
+        th {
+            text-align: left;
+            color: #475569;
+            font-size: 14px;
+            padding: 14px 10px;
+            border-bottom: 2px solid #e2e8f0;
+            white-space: nowrap;
+            background: white;
+        }
+
+        td {
+            padding: 16px 10px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #334155;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .status-unsubmitted {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .status-submitted {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .status-graded {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .file-name {
+            max-width: 220px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .action-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .empty-row {
+            text-align: center;
+            color: #64748b;
+            padding: 28px;
+        }
+
+        @media (max-width: 1100px) {
+            .container {
+                width: 94%;
+            }
+
+            .stat-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+
+<div class="topbar">
+    <div class="logo">课序 · 作业管理</div>
+
+    <div class="top-actions">
+        <div class="user-info">
+            当前用户：<span th:text="${user.realName}">王老师</span>（教师）
+        </div>
+        <a class="logout-btn" href="/logout">退出登录</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="header-card">
+        <h1 th:text="${homework.title}">网络编程课程设计报告</h1>
+        <p>
+            截止时间：
+            <span th:text="${#temporals.format(homework.deadline,'yyyy-MM-dd HH:mm')}">2026-06-25 23:59</span>
+        </p>
+        <p>
+            作业要求：
+            <span th:text="${homework.requirement}">请完成作业并提交文件。</span>
+        </p>
+    </div>
+
+    <div class="button-row">
+        <a href="/teacher/home" class="btn btn-secondary">返回教师首页</a>
+
+        <a class="btn"
+           th:href="@{/teacher/homework/{id}/download-zip(id=${homework.id})}">
+            批量下载压缩包
+        </a>
+
+        <a class="btn"
+           th:href="@{/teacher/homework/{id}/export-score(id=${homework.id})}">
+            导出 Excel 成绩表
+        </a>
+    </div>
+
+    <div class="stat-grid">
+        <div class="stat-card">
+            <div class="stat-label">应交人数</div>
+            <div class="stat-value">
+                <span th:text="${totalStudents}">0</span><span class="stat-unit">人</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">已提交人数</div>
+            <div class="stat-value">
+                <span th:text="${submittedCount}">0</span><span class="stat-unit">人</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">未提交人数</div>
+            <div class="stat-value">
+                <span th:text="${unsubmittedCount}">0</span><span class="stat-unit">人</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">待批改人数</div>
+            <div class="stat-value">
+                <span th:text="${waitingGradeCount}">0</span><span class="stat-unit">人</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">已批改人数</div>
+            <div class="stat-value">
+                <span th:text="${gradedCount}">0</span><span class="stat-unit">人</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">提交率</div>
+            <div class="stat-value">
+                <span th:text="${submitRate}">0.0</span><span class="stat-unit">%</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">平均分</div>
+            <div class="stat-value">
+                <span th:text="${averageScore}">0.0</span><span class="stat-unit">分</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">最高分</div>
+            <div class="stat-value">
+                <span th:text="${maxScore}">-</span><span class="stat-unit">分</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">最低分</div>
+            <div class="stat-value">
+                <span th:text="${minScore}">-</span><span class="stat-unit">分</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">统计说明</div>
+            <div class="stat-value" style="font-size: 18px;">
+                实时统计
+            </div>
+        </div>
+    </div>
+
+    <section class="card"><h2>成绩分布</h2><p>仅统计本班已评分作业</p>
+        <div class="distribution"><div th:each="band : ${bands}">
+            <span th:text="${band.key}"></span><b th:text="|${band.value} 人|"></b>
+            <progress th:attr="max=${gradedCount > 0 ? gradedCount : 1},value=${band.value}"></progress>
+        </div></div></section>
+    <div class="card filter-card">
+        <div class="filter-title">提交情况筛选</div>
+
+        <div class="filter-grid">
+            <div class="filter-item">
+                <label>学生姓名</label>
+                <input type="text" id="filterName" placeholder="输入姓名">
+            </div>
+
+            <div class="filter-item">
+                <label>专业</label>
+                <input type="text" id="filterMajor" placeholder="输入专业">
+            </div>
+
+            <div class="filter-item">
+                <label>班级</label>
+                <input type="text" id="filterClass" placeholder="输入班级">
+            </div>
+
+            <div class="filter-item">
+                <label>学号</label>
+                <input type="text" id="filterNo" placeholder="输入学号">
+            </div>
+
+            <div class="filter-item">
+                <label>提交状态</label>
+                <select id="filterStatus">
+                    <option value="">全部</option>
+                    <option value="未提交">未提交</option>
+                    <option value="已提交">已提交</option>
+                    <option value="已批改">已批改</option>
+                </select>
+            </div>
+
+            <div class="filter-item">
+                <label>分数</label>
+                <input type="text" id="filterScore" placeholder="例如：90">
+            </div>
+        </div>
+
+        <div class="filter-actions">
+            <button type="button" class="btn btn-small" onclick="resetFilters()">清空筛选</button>
+            <span class="count-text">
+                当前显示 <span id="visibleCount">0</span> 条记录
+            </span>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="table-scroll">
+            <table>
+                <thead>
+                <tr>
+                    <th>学生姓名</th>
+                    <th>专业</th>
+                    <th>班级</th>
+                    <th>学号</th>
+                    <th>提交状态</th>
+                    <th>提交时间</th>
+                    <th>提交文件</th>
+                    <th>分数</th>
+                    <th>评语</th>
+                    <th>操作</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="student : ${studentList}"
+                    th:with="sub=${submissionMap[student.id]}"
+                    class="data-row"
+                    th:attr="data-name=${student.realName},
+                             data-major=${student.major},
+                             data-class=${student.className},
+                             data-no=${student.studentNo},
+                             data-status=${sub == null ? '未提交' : (sub.status == 'GRADED' ? '已批改' : '已提交')},
+                             data-score=${sub == null || sub.score == null ? '' : sub.score}">
+
+                    <td th:text="${student.realName}">张三</td>
+                    <td th:text="${student.major}">计算机科学与技术</td>
+                    <td th:text="${student.className}">计科一班</td>
+                    <td th:text="${student.studentNo}">20260001</td>
+
+                    <td>
+                        <span th:if="${sub == null}" class="status status-unsubmitted">未提交</span>
+                        <span th:if="${sub != null && sub.status != 'GRADED'}" class="status status-submitted">已提交</span>
+                        <span th:if="${sub != null && sub.status == 'GRADED'}" class="status status-graded">已批改</span>
+                    </td>
+
+                    <td th:text="${sub == null ? '-' : #temporals.format(sub.submitTime,'yyyy-MM-dd HH:mm')}">2026-06-22 20:25</td>
+
+                    <td>
+                        <div class="file-name" th:if="${sub != null}" th:text="${sub.fileName}">
+                            作业.docx
+                        </div>
+                        <span th:if="${sub == null}">-</span>
+                    </td>
+
+                    <td th:text="${sub == null || sub.score == null ? '-' : sub.score}">90</td>
+
+                    <td th:text="${sub == null || sub.comment == null ? '-' : sub.comment}">
+                        格式有待优化
+                    </td>
+
+                    <td>
+                        <div class="action-group" th:if="${sub != null}">
+                            <a class="btn btn-small"
+                               th:href="@{/teacher/submission/download/{id}(id=${sub.id})}">
+                                下载文件
+                            </a>
+
+                            <a class="btn btn-small"
+                               th:href="@{/teacher/submission/grade/{id}(id=${sub.id})}">
+                                批改
+                            </a>
+                        </div>
+
+                        <span th:if="${sub == null}">-</span>
+                    </td>
+                </tr>
+
+                <tr id="emptyRow" style="display: none;">
+                    <td colspan="10" class="empty-row">没有符合筛选条件的记录。</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    const filterName = document.getElementById("filterName");
+    const filterMajor = document.getElementById("filterMajor");
+    const filterClass = document.getElementById("filterClass");
+    const filterNo = document.getElementById("filterNo");
+    const filterStatus = document.getElementById("filterStatus");
+    const filterScore = document.getElementById("filterScore");
+    const visibleCount = document.getElementById("visibleCount");
+    const emptyRow = document.getElementById("emptyRow");
+
+    const rows = document.querySelectorAll(".data-row");
+
+    function normalize(value) {
+        return (value || "").toString().trim().toLowerCase();
+    }
+
+    function applyFilters() {
+        const nameValue = normalize(filterName.value);
+        const majorValue = normalize(filterMajor.value);
+        const classValue = normalize(filterClass.value);
+        const noValue = normalize(filterNo.value);
+        const statusValue = normalize(filterStatus.value);
+        const scoreValue = normalize(filterScore.value);
+
+        let count = 0;
+
+        rows.forEach(function (row) {
+            const rowName = normalize(row.dataset.name);
+            const rowMajor = normalize(row.dataset.major);
+            const rowClass = normalize(row.dataset.class);
+            const rowNo = normalize(row.dataset.no);
+            const rowStatus = normalize(row.dataset.status);
+            const rowScore = normalize(row.dataset.score);
+
+            const matched =
+                rowName.includes(nameValue) &&
+                rowMajor.includes(majorValue) &&
+                rowClass.includes(classValue) &&
+                rowNo.includes(noValue) &&
+                rowStatus.includes(statusValue) &&
+                rowScore.includes(scoreValue);
+
+            row.style.display = matched ? "" : "none";
+
+            if (matched) {
+                count++;
+            }
+        });
+
+        visibleCount.textContent = count;
+        emptyRow.style.display = count === 0 ? "" : "none";
+    }
+
+    function resetFilters() {
+        filterName.value = "";
+        filterMajor.value = "";
+        filterClass.value = "";
+        filterNo.value = "";
+        filterStatus.value = "";
+        filterScore.value = "";
+        applyFilters();
+    }
+
+    filterName.addEventListener("input", applyFilters);
+    filterMajor.addEventListener("input", applyFilters);
+    filterClass.addEventListener("input", applyFilters);
+    filterNo.addEventListener("input", applyFilters);
+    filterStatus.addEventListener("change", applyFilters);
+    filterScore.addEventListener("input", applyFilters);
+
+    applyFilters();
+</script>
+
+</body>
+</html>

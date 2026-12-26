@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>教师工作台 - 校园作业提交与批改系统</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f0f3ff;
+            color: #0f172a;
+        }
+
+        .topbar {
+            height: 72px;
+            background: linear-gradient(135deg, #15163f, #4338ca);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 56px;
+            box-shadow: 0 8px 24px rgba(67, 56, 202, 0.20);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-info {
+            font-size: 15px;
+            color: #e0e7ff;
+        }
+
+        .logout-btn {
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            transition: background 0.12s ease, transform 0.12s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .logout-btn:active {
+            background: linear-gradient(135deg, #7c3aed, #9333ea);
+            transform: scale(0.96);
+        }
+
+        .container {
+            width: 1180px;
+            margin: 38px auto;
+        }
+
+        .header-card {
+            background: linear-gradient(135deg, #3730a3, #6d28d9, #2563eb);
+            color: white;
+            border-radius: 24px;
+            padding: 34px 38px;
+            box-shadow: 0 18px 46px rgba(109, 40, 217, 0.22);
+            margin-bottom: 26px;
+        }
+
+        .header-card h1 {
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .header-card p {
+            color: #e0e7ff;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 26px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 18px;
+            padding: 18px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #e0e7ff;
+        }
+
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 250px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .side-card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 12px 32px rgba(67, 56, 202, 0.10);
+            border: 1px solid #ddd6fe;
+        }
+
+        .side-card h2 {
+            font-size: 22px;
+            margin-bottom: 18px;
+            color: #1e1b4b;
+        }
+
+        .side-card p {
+            font-size: 15px;
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .side-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .main-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .main-title-row h2 {
+            font-size: 24px;
+            color: #1e1b4b;
+        }
+
+        .batch-tools {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .check-label {
+            font-size: 14px;
+            color: #475569;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .homework-card {
+            background: white;
+            border-radius: 20px;
+            padding: 26px 30px;
+            box-shadow: 0 12px 32px rgba(67, 56, 202, 0.09);
+            border: 1px solid #ddd6fe;
+            margin-bottom: 20px;
+            display: grid;
+            grid-template-columns: 30px minmax(0, 1fr) 190px;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .homework-check {
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+        }
+
+        .course-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .homework-title {
+            font-size: 21px;
+            font-weight: 700;
+            color: #3730a3;
+            margin-bottom: 12px;
+        }
+
+        .homework-info {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .homework-requirement {
+            max-width: 650px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .right-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .submit-count {
+            text-align: center;
+            padding: 10px;
+            border-radius: 14px;
+            background: #f8fafc;
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 12px;
+            padding: 11px 18px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            white-space: nowrap;
+            transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover {
+            opacity: 0.94;
+            box-shadow: 0 8px 18px rgba(79, 70, 229, 0.24);
+        }
+
+        .btn:active {
+            background: linear-gradient(135deg, #7c3aed, #9333ea);
+            transform: scale(0.96);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc2626, #f97316);
+        }
+
+        .btn-secondary {
+            background: #64748b;
+        }
+
+        .empty-card {
+            background: white;
+            border-radius: 20px;
+            padding: 34px;
+            text-align: center;
+            color: #64748b;
+            box-shadow: 0 12px 32px rgba(67, 56, 202, 0.08);
+            border: 1px solid #ddd6fe;
+        }
+
+        .small-form {
+            display: inline;
+        }
+
+        @media (max-width: 1000px) {
+            .container {
+                width: 92%;
+            }
+
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .homework-card {
+                grid-template-columns: 1fr;
+            }
+
+            .homework-check {
+                margin-bottom: 4px;
+            }
+
+            .main-title-row {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+
+<div class="topbar">
+    <div class="logo">课序 · 作业管理</div>
+
+    <div class="top-actions">
+        <div class="user-info">
+            当前用户：<span th:text="${user.realName}">王老师</span>（教师）
+        </div>
+        <a class="logout-btn" href="/logout">退出登录</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="header-card">
+        <h1>教师工作台</h1>
+        <p>
+            你可以在这里发布课程作业、查看学生提交情况、批改作业、管理课程和学生账号。
+        </p>
+
+        <div class="stat-grid">
+            <div class="stat-card">
+                <div class="stat-number" th:text="${homeworkCount}">0</div>
+                <div class="stat-label">已发布作业</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number" th:text="${studentCount}">0</div>
+                <div class="stat-label">学生总数</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number" th:text="${submissionCount}">0</div>
+                <div class="stat-label">提交总数</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number" th:text="${pendingCount}">0</div>
+                <div class="stat-label">待批改</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-layout">
+        <div class="side-card">
+            <h2>功能中心</h2>
+            <p>
+                管理课程、学生和作业，查看服务器日志，完成作业批改流程。
+            </p>
+
+            <div class="side-actions">
+                <a class="btn" href="/teacher/homework/publish">发布新作业</a>
+                <a class="btn" href="/teacher/courses">课程管理</a>
+                <a class="btn" href="/teacher/students">学生管理</a>
+                <a class="btn" href="/teacher/logs">查看服务器日志</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <form id="batchDeleteHomeworkForm"
+                  action="/teacher/homework/delete-batch"
+                  method="post"
+                  onsubmit="return confirmBatchDeleteHomework();">
+
+                <div class="main-title-row">
+                    <h2>已发布作业</h2>
+
+                    <div class="batch-tools" th:if="${!#lists.isEmpty(homeworkList)}">
+                        <label class="check-label">
+                            <input type="checkbox" id="selectAllHomework" onclick="toggleHomeworkSelectAll()">
+                            全选
+                        </label>
+
+                        <button type="submit" class="btn btn-danger">
+                            批量删除
+                        </button>
+                    </div>
+                </div>
+
+                <div th:if="${#lists.isEmpty(homeworkList)}" class="empty-card">
+                    暂无作业，请先发布新作业。
+                </div>
+
+                <div class="homework-card" th:each="homework : ${homeworkList}"
+                     th:with="course=${courseMap[homework.id]}">
+
+                    <div>
+                        <input type="checkbox"
+                               class="homework-check"
+                               name="homeworkIds"
+                               th:value="${homework.id}">
+                    </div>
+
+                    <div>
+                        <div class="course-tag"
+                             th:text="${course == null ? '未关联课程' : course.courseName + '（' + course.className + '）'}">
+                            网络编程（计科一班）
+                        </div>
+
+                        <div class="homework-title" th:text="${homework.title}">
+                            网络编程课程设计报告
+                        </div>
+
+                        <div class="homework-info">
+                            <div>
+                                截止时间：
+                                <span th:text="${#temporals.format(homework.deadline,'yyyy-MM-dd HH:mm')}">2026-06-25 23:59</span>
+                            </div>
+
+                            <div class="homework-requirement">
+                                作业要求：
+                                <span th:text="${homework.requirement}">
+                                    请完成校园作业提交与批改系统。
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="right-actions">
+                        <div class="submit-count">
+    已提交：
+                            <strong th:text="${submitCountMap[homework.id]}">0</strong>
+    /
+                            <strong th:text="${classStudentCountMap[homework.id]}">0</strong>
+                        </div>
+
+                        <a class="btn"
+                           th:href="@{/teacher/homework/{id}/submissions(id=${homework.id})}">
+                            查看提交 / 批改
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-danger"
+                                th:form="'deleteHomeworkForm_' + ${homework.id}">
+                            删除作业
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <form th:each="homework : ${homeworkList}"
+                  th:id="'deleteHomeworkForm_' + ${homework.id}"
+                  class="small-form"
+                  action="/teacher/homework/delete"
+                  method="post"
+                  onsubmit="return confirm('确定删除该作业吗？该作业下的学生提交记录也会被删除。');">
+                <input type="hidden" name="homeworkId" th:value="${homework.id}">
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleHomeworkSelectAll() {
+        const selectAll = document.getElementById("selectAllHomework");
+        const checks = document.querySelectorAll(".homework-check");
+
+        checks.forEach(function (check) {
+            check.checked = selectAll.checked;
+        });
+    }
+
+    function confirmBatchDeleteHomework() {
+        const checked = document.querySelectorAll(".homework-check:checked");
+
+        if (checked.length === 0) {
+            alert("请先勾选要删除的作业。");
+            return false;
+        }
+
+        return confirm("确定批量删除已勾选的 " + checked.length + " 个作业吗？这些作业下的学生提交记录也会被删除。");
+    }
+</script>
+
+</body>
+</html>
