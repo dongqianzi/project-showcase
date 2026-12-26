@@ -2,7 +2,7 @@
 
 教师按班级发布作业、导入学生、批改与导出，学生首次改密后查看要求、提交附件并读取反馈。课程项目使用 AI 辅助开发。完整服务仅供隔离的本地演示。
 
-[试用静态演示](https://dongqianzi-projects.politeeucalyptus256.chatgpt.site/campus/) · [查看成绩统计](docs/submissions1340.png) · [学生工作台](docs/student1340.png) · [手机布局](docs/campus390.png)
+[试用静态演示](https://dongqianzi.github.io/project-showcase/campus/) · [查看成绩统计](docs/submissions1340.png) · [学生工作台](docs/student1340.png) · [手机布局](docs/campus390.png)
 
 ![教师工作台](docs/campus1340.png)
 

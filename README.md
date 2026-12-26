@@ -2,7 +2,7 @@
 
 ## 课序与栖居 · 软件作品集
 
-[打开作品集](https://dongqianzi-projects.politeeucalyptus256.chatgpt.site/)　·　[课序交互演示](https://dongqianzi-projects.politeeucalyptus256.chatgpt.site/campus/)　·　[栖居交互演示](https://dongqianzi-projects.politeeucalyptus256.chatgpt.site/home/)
+[打开作品集](https://dongqianzi.github.io/project-showcase/)　·　[课序交互演示](https://dongqianzi.github.io/project-showcase/campus/)　·　[栖居交互演示](https://dongqianzi.github.io/project-showcase/home/)
 
 两个使用 AI 辅助开发的个人课程项目，提供虚构数据、独立演示和可执行验证。
 

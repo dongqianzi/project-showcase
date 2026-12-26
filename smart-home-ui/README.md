@@ -1,6 +1,6 @@
 # 栖居 · 智能家居控制台
 
-[浏览器试用](https://dongqianzi-projects.politeeucalyptus256.chatgpt.site/home/) · [手机截图](docs/home390.png)
+[浏览器试用](https://dongqianzi.github.io/project-showcase/home/) · [手机截图](docs/home390.png)
 
 ![控制台](docs/home1340.png)
 
