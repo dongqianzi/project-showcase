@@ -1,0 +1,26 @@
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:auto;width:88%;max-width:1190px;background:#fafbff;color:#122140;font:16px/1.8 system-ui,"PingFang SC",sans-serif}
+header,nav,.wordmark,.actions,footer,.rule{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header,footer{padding:24px 0}header{border-bottom:1px solid #d8e0ef}
+.wordmark{font-weight:800;font-size:21px;gap:11px;letter-spacing:-.7px}nav{gap:32px}
+a{color:inherit;text-decoration:none;font-weight:600}a:hover{color:#204dc9;text-decoration:underline}a:focus-visible{outline:3px solid #e88754}
+.intro,article{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:4vw;padding:64px 0 76px}
+.drawing{width:100%}
+small{font-size:13px;letter-spacing:2px;font-weight:700;color:#2350c7}
+h1{font-size:clamp(40px,5.25vw,76px);letter-spacing:-.055em;line-height:1.17;margin:22px 0}
+h1 span,.link{color:#2350c7}
+p{color:#415272;max-width:30em;font-size:18px}
+.actions{justify-content:start;flex-wrap:wrap;margin-top:32px;gap:10px}
+.actions a,.link{display:inline-block;background:#204bcc;padding:11px 21px;color:white;border-radius:8px}
+.actions a+a,.link{background:transparent;color:#204bcc;border:1px solid #8aabfe}
+h2,h3,figure{margin:0}.rule{border-top:2px solid #192a49;padding:20px 0}
+h3{font-size:48px;line-height:1.4;margin-top:6px}
+article{grid-template-columns:.8fr 1.35fr;border-top:1px solid #d6deef;gap:6vw;padding:50px 0}
+img{width:100%;height:auto;display:block;border:1px solid #d6deef;border-radius:12px;box-shadow:0 12px 36px #183a8010}
+figcaption,.meta,footer{font-size:15px;color:#506381}figcaption{margin-top:18px}
+.link{margin-top:12px}
+details{border-top:1px solid #d6deef;padding:20px 0}summary{font-weight:650;font-size:19px;cursor:pointer}
+details p{max-width:50em}details img{max-width:850px}footer{margin-top:60px;border-top:1px solid #d6deef;flex-wrap:wrap}
+@media(max-width:800px){.intro,article{grid-template-columns:1fr;padding:35px 0;gap:22px}.drawing{max-width:440px;justify-self:center}nav{gap:13px;font-size:14px}.wordmark{gap:6px;font-size:18px}.wordmark svg{width:23px}h1{font-size:46px}p{font-size:16px}small{font-size:12px}.actions a{padding:10px 13px;font-size:15px}header{flex-wrap:wrap;gap:10px}.rule small{letter-spacing:1px}h3{font-size:36px}}
+@media(max-width:460px){nav a:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
