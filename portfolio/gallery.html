@@ -1,18 +1,18 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="dongqianzi 的软件项目集。在线体验课程作业批改与智能家居场景控制。">
-<title>dongqianzi · 软件作品集</title>
+<meta name="description" content="东子 的软件项目集。在线体验课程作业批改、智能家居与酒店管理。">
+<title>东子 · 软件作品集</title>
 <link rel="stylesheet" href="folio.css"></head>
 <body>
-<header><a href="./" target="_top" class="wordmark"><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><path fill="#2152ce" d="M0 10 17 1v24L0 34zM20 1l16 9v24l-16-9z"/></svg>dongqianzi</a>
+<header><a href="./" target="_top" class="wordmark"><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><path fill="#2152ce" d="M0 10 17 1v24L0 34zM20 1l16 9v24l-16-9z"/></svg>东子</a>
 <nav aria-label="主导航"><a href="#work">项目</a><a href="#notes">实现细节</a><a target="_blank" rel="noopener" href="https://github.com/dongqianzi/project-showcase">GitHub 源码</a></nav></header>
 <main>
 <div class="intro">
  <div class="copy">
  <small>软件开发作品集</small>
  <h1>从空间设计<br>到软件开发<span>。</span></h1>
- <p>建筑学与计算机科学背景。这里展示两个个人项目，从教师布置作业到学生收到反馈，从一盏阅读灯到整屋设备联动。</p>
+ <p>建筑学与计算机科学背景。从作业批改、整屋设备联动，到酒店前台的房态流转。三个项目都可以在线体验。</p>
  <div class="actions"><a href="campus/">体验作业批改</a><a href="home/">控制智能家居</a></div>
  </div>
  <svg class="drawing" viewBox="0 0 540 440" aria-label="教学楼和住宅的轴测插画" role="img">
@@ -53,13 +53,17 @@
 <p>用回家、阅读、睡眠和离家四个场景联动六台设备。在不同房间切换，试着为书房调整一盏灯，观察估算功率的变化。</p>
 <p class="meta">设备及数值均为模拟。设置保存在当前浏览器，可随时重置。</p>
 <div class="actions project-links"><a href="home/">试用栖居</a><a target="_blank" rel="noopener" href="https://github.com/dongqianzi/project-showcase/tree/main/smart-home-ui">查看源码与测试</a></div></div>
-<figure><img loading="lazy" decoding="async" src="home1340.png" alt="栖居房间和设备控制台"><figcaption>Vue 应用实拍 · 本地模拟数据</figcaption></figure></article></section>
+<figure><img loading="lazy" decoding="async" src="home1340.png" alt="栖居房间和设备控制台"><figcaption>Vue 应用实拍 · 本地模拟数据</figcaption></figure></article>
+<article><div><small>PYTHON　/　SQLITE</small><h3>泊岸酒店</h3><p class="project-type">酒店管理系统 · 重做版</p>
+<p>从预订、入住到结算和清扫，跟踪一间客房怎样重新回到可售状态。线上用浏览器模拟，本地版用 SQLite 事务同步房态与账单。</p>
+<div class="actions project-links"><a href="hotel/">试用泊岸</a><a target="_blank" rel="noopener" href="https://github.com/dongqianzi/project-showcase/tree/main/hotel">查看源码与测试</a></div></div>
+<figure><img loading="lazy" src="hotel.png" alt="泊岸酒店前台房态看板"><figcaption>Python 本地版 · 虚构房态</figcaption></figure></article></section>
 <section id="notes"><div class="rule"><h2>技术笔记</h2></div>
 <details><summary>如何发现成绩表里多出的学生？</summary><p>测试名单里，0001 和 0003 属于一班，0002 属于二班。最初提交页显示两人，导出的表格却有三人。定位到导出逻辑查询了所有学生后，我让成绩页、导出和压缩包共用班级名单查询。回归测试直接读取 Excel 内容，核对学号、分数及评语。</p><img loading="lazy" src="submissions1340.png" alt="测试班级的成绩分布与名单"></details>
 <details><summary>定时场景在页面关闭后会怎样？</summary><p>浏览器保存下一次执行的本地时间。页面运行时每两秒检查到期任务，重新打开时按时间顺序补执行。设备功率按额定功率乘以强度比例估算，关闭时计为零。真实设备需要常驻调度服务及硬件状态反馈。</p></details>
-<details><summary>从页面到数据，两个项目是怎么分层的？</summary>
+<details><summary>课序与栖居是怎么分层的？</summary>
 <div class="architecture"><figure><img loading="lazy" src="campus-architecture.png" alt="课序的会话、业务逻辑及存储架构"><figcaption>课序 · Spring MVC、JPA 与文件存储</figcaption></figure>
 <figure><img loading="lazy" src="home-architecture.png" alt="栖居的页面、模拟层及存储架构"><figcaption>栖居 · Vue、场景模型与浏览器存储</figcaption></figure></div>
 </details></section>
-</main><footer>dongqianzi　·　个人项目，开发过程使用 AI 辅助<a target="_blank" rel="noopener" href="https://github.com/dongqianzi">GitHub 主页</a></footer>
+</main><footer>东子　·　个人项目，开发过程使用 AI 辅助<a target="_blank" rel="noopener" href="https://github.com/dongqianzi">GitHub 主页</a></footer>
 </body></html>

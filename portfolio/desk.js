@@ -22,7 +22,13 @@ shapes.push(shapes[0].replace('teal','royalblue'),
  '<path stroke-width="2" d="M1 10H19M10 1V19M3 3L17 17M17 3L3 17"/><circle cx="10" cy="10" r="6"/><path stroke="white" d="M7 8H10M7 9H9"/>',
  '<path fill="#ccc" d="M3 1H17V19H3Z"/><path fill="#aacc77" d="M5 3H15V7H5Z"/><path stroke-dasharray="2 2" stroke-width="2" d="M5 10H15M5 13H15M5 16H15"/>')
 const menu=$('menu'),opened=new Map()
-const shortcuts=[7,0,1,2,3,6,8,10,4,5,9]
+apps.push('泊岸酒店')
+urls[11]='hotel/'
+shapes.push('<path fill="#ffdc91" d="M2 6H18V19H2Z"/><path fill="#cc5037" d="M1 6L4 2H16L19 6Z"/><path stroke="navy" stroke-width="2" stroke-dasharray="2 2" d="M5 9H16M5 12H16"/><path fill="teal" d="M8 15H12V19H8Z"/>')
+apps.push('记事本','日历','终端','消砖块','数字合并','显示设置','回收站','成长轨迹')
+const glyphs=['M5 6h10M5 9h10M5 12h8','M4 6h12M7 9h6v4H7Z','M5 6l4 4-4 4M10 14h5','M4 6h12M5 9h7M8 15h6','M10 5v10M5 10h10','M5 9h10M8 5v10','M4 6h12M7 8v7M10 8v7M13 8v7','M5 14l4-6 3 3 4-6']
+glyphs.forEach((d,i)=>shapes.push('<path fill="'+['#fff8b4','#fff','#09142c','#ff8057','#ffc746','#b2e4ff','#cee','#b7efae'][i]+'" d="M2 2H18V18H2Z"/><path stroke="'+(i===2?'lime':'navy')+'" fill="none" stroke-width="2" d="'+d+'"/>'))
+const shortcuts=[7,0,1,2,3,11,6,17,12,13,14,18,8,10,4,5,9,15,16,19]
 menu.innerHTML=$('icons').innerHTML=shortcuts.map(i=>link(i)).join('')
 $('start').insertAdjacentHTML('afterbegin',icon(-1))
 let active,z=2,theme=0
@@ -37,7 +43,7 @@ function front(w){
 }
 function hide(w,remove=false){
  w.pause();w.win.hidden=true
- if(remove){w.win.remove();w.task.remove();opened.delete(w.id)}
+ if(remove){w.stop?.();w.win.remove();w.task.remove();opened.delete(w.id)}
  if(active===w)front([...opened.values()].filter(x=>!x.win.hidden).sort((a,b)=>b.win.style.zIndex-a.win.style.zIndex)[0])
 }
 function openApp(id){
@@ -81,26 +87,35 @@ function openApp(id){
   win.style.left=Math.max(x,Math.min(innerWidth-x,e.clientX-drag[0]))+'px'
   win.style.top=Math.max(y,Math.min(innerHeight-y-38,e.clientY-drag[1]))+'px'
  }
+ bar.onpointerup=e=>{
+  if(!drag||innerWidth<800)return
+  if(e.clientX<14||e.clientX>innerWidth-14){
+   Object.assign(win.style,{width:'50vw',height:'calc(100dvh - 38px)',left:e.clientX<14?'25%':'75%',top:'calc(50% - 19px)'})
+  }else if(e.clientY<10)find('max').click()
+ }
  bar.onlostpointercapture=()=>drag=null
- find('status').textContent=['2 个个人项目 · 演示使用虚构数据','项目介绍与技术细节','模拟批改 · 虚构数据','模拟设备 · 本地数据','方向键或滑动控制','找出 8 对相同的图标','','浏览桌面程序和项目资料','本地画布 · 关闭前请保存','首步安全 · 右键或切换标记','标准模式'][id]
+ find('status').textContent=['3 个项目 · 演示使用虚构数据','项目介绍与技术细节','模拟批改 · 虚构数据','模拟设备 · 本地数据','方向键或滑动控制','找出 8 对相同的图标','','浏览桌面程序和项目资料','本地画布 · 关闭前请保存','首步安全 · 右键或切换标记','标准模式','酒店管理系统 · 重做版 · 浏览器模拟'][id]
  if(urls[id]){
   win.classList.add('viewer')
   content.innerHTML='<iframe title="'+apps[id]+'" src="'+urls[id]+'"></iframe>'
   find('tools').insertAdjacentHTML('beforeend','<a target="_blank" rel="noopener" href="'+urls[id]+'">独立打开 ↗</a>')
   content.firstChild.onload=()=>{content.firstChild.contentDocument?.addEventListener('pointerdown',()=>front(w))}
  }else if(id===0){
- content.innerHTML='<div class="intro"><div class="art">Portfolio<small>DQ / 2000</small></div><article><h1>dongqianzi</h1><b>建筑学 × 计算机科学</b><p>你好，欢迎来到我的桌面。过去我用图纸设计空间，现在我用代码解决学习和生活中的小问题。</p>'+link(2,'校园作业管理 · Java / Spring Boot')+link(3,'智能家居控制 · Vue 3 / Pinia')+'<div class="links"><a class="raised" data-id="1" href="gallery.html">查看作品集</a><a class="raised" href="'+urls[6]+'">GitHub 源码</a></div></article></div>'
+ content.innerHTML='<div class="intro"><div class="art">Portfolio<small>东子 / 2000</small></div><article><h1>东子</h1><b>建筑学 × 计算机科学</b><p>从建筑图纸到软件界面，我关注人们怎样使用空间，也关注他们怎样使用系统。</p>'+link(2,'校园作业管理 · Java / Spring Boot')+link(3,'智能家居控制 · Vue 3 / Pinia')+link(11,'酒店管理系统 · Python / SQLite · 重做版')+'<div class="links"><a class="raised" data-id="1" href="gallery.html">查看作品集</a><a class="raised" href="'+urls[6]+'">GitHub 源码</a></div></article></div>'
  }else if(id===4)snake(content,w)
  else if(id===5)memory(content)
  else if(id===7)explorer(content)
  else if(id===8)paint(content)
  else if(id===9)mines(content)
  else if(id===10)calculator(content)
+ else extra(w,content)
+ if(id>=12)find('status').textContent=apps[id]+' · 东子桌面 3.0'
+ if(!id)content.querySelector('.links').insertAdjacentHTML('beforeend','<button data-id="19">成长轨迹</button>')
 }
 $('reveal').onclick=()=>{for(const w of opened.values())hide(w)}
 function wallpaper(){
- const colors=['#008080','#395a93','#58466c','#225648','url(city.svg) center 60% / cover']
- document.body.style.background=colors[++theme%colors.length]
+ const colors=['#008080',...['citywide','mountain','night','dusk'].map(n=>'url('+n+'.svg) center / cover')]
+ theme=(theme+1)%colors.length;document.body.style.background=colors[theme];try{localStorage.setItem("dz.theme",theme)}catch{}
 }
 document.onclick=e=>{
  const start=e.target.closest('#start')
@@ -115,7 +130,7 @@ document.onclick=e=>{
  if(item.closest('.game'))hide(opened.get(id),true)
  openApp(id)
 }
-window.onresize=()=>opened.forEach(({win})=>win.style.left=win.style.top='')
+window.onresize=()=>{opened.forEach(({win})=>win.style.left=win.style.top=win.style.height=win.style.width='');place()}
 document.onvisibilitychange=()=>{if(document.hidden)active?.pause()}
 function clock(){document.querySelector('time').textContent=new Date().toTimeString().slice(0,5)}
 clock();setInterval(clock,10000)
@@ -191,15 +206,15 @@ function snake(content,w){
 }
 
 function explorer(c){
- const groups={'项目':[0,1,2,3,6],'附件':[8,10],'游戏':[4,5,9],'图纸':[]}
- c.innerHTML='<div class="folders">'+Object.keys(groups).map(k=>'<button>'+icon(1)+k+'</button>').join('')+'</div><div class="files"></div>'
+ const groups={'项目':[0,1,2,3,11,6],'附件':[8,10,12,13,14,17,18],'游戏':[4,5,9,15,16],'图纸':[]}
+ c.innerHTML='<div class="drive">虚拟磁盘 C　/　东子　<button data-id="18">文件与回收站</button></div><div class="folders">'+Object.keys(groups).map(k=>'<button>'+icon(1)+k+'</button>').join('')+'</div><div class="files"></div>'
  const list=c.lastChild
- for(const b of c.firstChild.children)b.onclick=()=>{
-  for(const other of c.firstChild.children)other.disabled=b===other
+ for(const b of c.querySelector(".folders").children)b.onclick=()=>{
+  for(const other of c.querySelector(".folders").children)other.disabled=b===other
   list.innerHTML=groups[b.textContent].map(i=>'<button data-id="'+i+'">'+icon(i)+apps[i]+'</button>').join('')||
   '<figure><img src="study.svg" alt="模块化庭院轴测示意图"><figcaption>空间练习 01 · 庭院与连廊　／　本站原创示意图</figcaption></figure>'
  }
- c.firstChild.firstChild.click()
+ c.querySelector(".folders button").click()
 }
 function paint(c){
  c.classList.add('paint')
@@ -280,4 +295,18 @@ function calculator(c){
   }
  }
 }
-openApp(0)
+try{theme=Number(localStorage.getItem('dz.theme')||0)-1;wallpaper()}catch{}
+const quick=document.createElement('nav')
+quick.className='raised quick'
+quick.hidden=true
+quick.innerHTML='<button data-id="1">作品集</button><button data-id="11">泊岸酒店</button><button class="color">切换壁纸</button><button id="sort">排列图标</button><button data-id="17">显示设置</button><button id="all">显示桌面</button>'
+document.body.append(quick)
+$('all').onclick=()=>$('reveal').click()
+document.addEventListener('contextmenu',e=>{
+ if(!e.target.closest('#icons'))return
+ e.preventDefault();menu.hidden=true;quick.hidden=false
+ quick.style.left=Math.min(e.clientX,innerWidth-quick.offsetWidth)+'px'
+ quick.style.top=Math.min(e.clientY,innerHeight-quick.offsetHeight-38)+'px'
+})
+document.addEventListener('click',()=>quick.hidden=true)
+document.addEventListener('keydown',e=>{if(e.key==='Escape')quick.hidden=true})

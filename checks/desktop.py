@@ -10,6 +10,7 @@ with sync_playwright() as api:
         errors=[]
         p.on('pageerror',lambda e:errors.append(str(e)))
         p.goto(url)
+        p.click('#skip')
         def launch(name):
             p.click('#start')
             p.locator('#menu').get_by_text(name,exact=True).click()
@@ -43,9 +44,9 @@ with sync_playwright() as api:
         p.wait_for_timeout(300)
         p.screenshot(path=f'/tmp/windows{width}.png')
         assert p.evaluate('document.querySelector("figure img").naturalWidth>0')
-        for name in ['作品集','课序','栖居']:
+        for name in ['作品集','课序','栖居','泊岸酒店']:
             launch(name)
-            p.frame_locator('iframe').get_by_text({'作品集':'实现细节','课序':'教师端','栖居':'我的家'}[name],exact=True).first.wait_for(state='attached',timeout=12000)
+            p.frame_locator('iframe').get_by_text({'作品集':'实现细节','课序':'教师端','栖居':'我的家','泊岸酒店':'客房总览'}[name],exact=True).first.wait_for(state='attached',timeout=12000)
             assert len(p.frame_locator('iframe').locator('body').inner_text())>10
             click('.closeWin')
         p.click('#reveal')

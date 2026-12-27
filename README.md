@@ -1,6 +1,6 @@
 # project-showcase
 
-## 课序与栖居 · 软件作品集
+## 东子桌面 3.0 · 软件与空间设计
 
 首页模拟世纪之交的电脑桌面。默认打开简介，点击「作品集」查看[项目图文介绍](https://dongqianzi.github.io/project-showcase/gallery.html)。可并排查看项目窗口，在任务栏切换应用，或点击时钟旁的按钮显示桌面。「我的电脑」收录项目、画图、计算器、贪吃蛇、记忆翻牌、探雷和原创庭院轴测示意图。画布只保存在当前窗口，关闭前可下载 PNG。贪吃蛇支持方向键、触屏滑动和屏幕按钮。
 
@@ -8,7 +8,13 @@
 
 [打开作品集](https://dongqianzi.github.io/project-showcase/)　·　[课序交互演示](https://dongqianzi.github.io/project-showcase/campus/)　·　[栖居交互演示](https://dongqianzi.github.io/project-showcase/home/)
 
-两个使用 AI 辅助开发的个人课程项目，提供虚构数据、独立演示和可执行验证。
+课序、栖居为个人课程项目，泊岸为重做版。开发使用 AI 辅助，演示均用虚构数据。
+
+[泊岸酒店演示](https://dongqianzi.github.io/project-showcase/hotel/) · [本地版架构和验证](hotel/README.md)
+
+启动时可直接快速浏览作品。拖动标题栏至左右边缘吸附，右下角缩放。右键排列图标，在显示设置选择壁纸。手机用开始菜单切换。记事本和布局使用浏览器本地存储，避免输入敏感信息。模拟终端输入 help 查看命令。建筑图为原创空间示意练习。按上文启动静态站后运行 `python3 checks/v3.py` 测试新功能。
+
+![东子桌面](desktop.png)
 
 | 目录 | 从哪里开始 | 验证重点 |
 | --- | --- | --- |
