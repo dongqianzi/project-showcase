@@ -1,65 +1,17 @@
 <!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="dongqianzi 的软件项目集。在线体验课程作业批改与智能家居场景控制。">
-<title>dongqianzi · 软件作品集</title>
-<link rel="stylesheet" href="folio.css"></head>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dongqianzi · 作品桌面</title>
+<link rel="stylesheet" href="desk.css">
 <body>
-<header><a href="./" class="wordmark"><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><path fill="#2152ce" d="M0 10 17 1v24L0 34zM20 1l16 9v24l-16-9z"/></svg>dongqianzi</a>
-<nav aria-label="主导航"><a href="#work">项目</a><a href="#notes">实现细节</a><a href="https://github.com/dongqianzi/project-showcase">GitHub 源码</a></nav></header>
-<main>
-<div class="intro">
- <div class="copy">
- <small>软件开发作品集</small>
- <h1>从空间设计<br>到软件开发<span>。</span></h1>
- <p>建筑学与计算机科学背景。这里展示两个个人项目，从教师布置作业到学生收到反馈，从一盏阅读灯到整屋设备联动。</p>
- <div class="actions"><a href="campus/">体验作业批改</a><a href="home/">控制智能家居</a></div>
- </div>
- <svg class="drawing" viewBox="0 0 540 440" aria-label="教学楼和住宅的轴测插画" role="img">
- <defs>
- <pattern id="grid" width="44" height="24" patternUnits="userSpaceOnUse"><path d="M0 0L44 24M0 24L44 0" fill="none" stroke="#d0dbf4" stroke-width=".75"/></pattern>
- <g id="window"><path d="M0 0v26l12 6V6Z" fill="#193da5"/></g>
- <g id="facade"><use href="#window"/><use href="#window" x="20" y="10"/><use href="#window" x="40" y="20"/><use href="#window" x="60" y="30"/><use href="#window" x="80" y="40"/><use href="#window" x="100" y="50"/></g>
- <g id="tree"><path d="M0 0v-36" stroke="#1e3891" stroke-width="4"/><ellipse cy="-39" rx="16" ry="29" fill="#b4d754"/><path d="M0-67Q26-35 0-10Q32-39 0-67Z" fill="#789e22"/></g>
- </defs>
- <path fill="url(#grid)" d="M0 140 256 0l284 145v162L267 440 0 305Z"/>
- <path d="M26 270 272 143 516 270 271 402Z" fill="#dee8ff" stroke="#7194f0"/>
- <g stroke="#1d46b9" stroke-linejoin="round" stroke-width="1.6">
- <path d="M109 99 271 18 412 89 250 169Z" fill="#fbfdff"/>
- <path d="M109 99 250 169V330L109 259Z" fill="#9fbaff"/>
- <path d="M412 89 250 169V330L412 249Z" fill="#305ad6"/>
- <path d="M138 99 271 32 383 89 250 155Z" fill="#e2ecff"/>
- <path d="M186 90 276 45 344 79 254 124Z" fill="white"/>
- <path d="M186 90v17l68 34v-17Z" fill="#a5bfff"/><path d="M254 124v17l90-45V79Z" fill="#4168da"/>
- <path d="M251 190 411 110M251 234 411 154M251 278 411 198" stroke="#9dbaff" stroke-width="6"/>
- </g>
- <use href="#facade" x="124" y="124"/><use href="#facade" x="124" y="169"/><use href="#facade" x="124" y="214"/>
- <path d="M287 319V219L383 170 475 215V314L380 364Z" fill="#fefeff" stroke="#193da5" stroke-width="2"/>
- <path d="M380 264 475 215V314L380 364Z" fill="#a1bbff"/>
- <path d="M272 224 326 143 425 93 488 217 382 270Z" fill="#ff8651" stroke="#9d4836" stroke-width="2"/>
- <path d="M272 224 326 143 382 270Z" fill="#fff4ea" stroke="#9d4836" stroke-width="2"/>
- <path d="M312 329V257L337 269V341M404 274l43-22v36l-43 22Z" fill="#244abe"/>
- <circle cx="327" cy="209" r="11" fill="#ef7840"/>
- <use href="#tree" x="77" y="274"/><use href="#tree" x="179" y="321"/><use href="#tree" x="215" y="352"/><use href="#tree" x="472" y="157"/>
- </svg>
-</div>
-<section id="work"><div class="rule"><h2>项目实录</h2></div>
-<article><div><small>JAVA　/　SPRING BOOT</small><h3>课序</h3><p class="project-type">校园作业管理系统</p>
-<p>一门课有多个班级时，导出的成绩表应该和页面名单一致。项目围绕布置、提交、批改和导出，串起师生两端的操作。</p>
-<p class="meta">网页体验使用虚构名册，可切换角色、模拟提交、评分并导出 CSV。完整 Java 版支持 Excel 与 ZIP。</p>
-<div class="actions project-links"><a href="campus/">试用课序</a><a href="https://github.com/dongqianzi/project-showcase/tree/main/campus-homework">查看源码与测试</a></div></div>
-<figure><img src="campus1340.png" loading="lazy" decoding="async" alt="Java 版本教师工作台截屏"><figcaption>Java 应用实拍 · 隔离数据库</figcaption></figure></article>
-<article><div><small>VUE 3　/　VITE</small><h3>栖居</h3><p class="project-type">智能家居控制台</p>
-<p>用回家、阅读、睡眠和离家四个场景联动六台设备。在不同房间切换，试着为书房调整一盏灯，观察估算功率的变化。</p>
-<p class="meta">设备及数值均为模拟。设置保存在当前浏览器，可随时重置。</p>
-<div class="actions project-links"><a href="home/">试用栖居</a><a href="https://github.com/dongqianzi/project-showcase/tree/main/smart-home-ui">查看源码与测试</a></div></div>
-<figure><img loading="lazy" decoding="async" src="home1340.png" alt="栖居房间和设备控制台"><figcaption>Vue 应用实拍 · 本地模拟数据</figcaption></figure></article></section>
-<section id="notes"><div class="rule"><h2>技术笔记</h2></div>
-<details><summary>如何发现成绩表里多出的学生？</summary><p>测试名单里，0001 和 0003 属于一班，0002 属于二班。最初提交页显示两人，导出的表格却有三人。定位到导出逻辑查询了所有学生后，我让成绩页、导出和压缩包共用班级名单查询。回归测试直接读取 Excel 内容，核对学号、分数及评语。</p><img loading="lazy" src="submissions1340.png" alt="测试班级的成绩分布与名单"></details>
-<details><summary>定时场景在页面关闭后会怎样？</summary><p>浏览器保存下一次执行的本地时间。页面运行时每两秒检查到期任务，重新打开时按时间顺序补执行。设备功率按额定功率乘以强度比例估算，关闭时计为零。真实设备需要常驻调度服务及硬件状态反馈。</p></details>
-<details><summary>从页面到数据，两个项目是怎么分层的？</summary>
-<div class="architecture"><figure><img loading="lazy" src="campus-architecture.png" alt="课序的会话、业务逻辑及存储架构"><figcaption>课序 · Spring MVC、JPA 与文件存储</figcaption></figure>
-<figure><img loading="lazy" src="home-architecture.png" alt="栖居的页面、模拟层及存储架构"><figcaption>栖居 · Vue、场景模型与浏览器存储</figcaption></figure></div>
-</details></section>
-</main><footer>dongqianzi　·　个人项目，开发过程使用 AI 辅助<a href="https://github.com/dongqianzi">GitHub 主页</a></footer>
-</body></html>
+<nav id="icons" aria-label="桌面"></nav>
+<main id="win" class="raised">
+<header id="bar"><span id="title"></span><button aria-label="最小化" id="mini">_</button><button aria-label="最大化" id="max">□</button><button aria-label="关闭" id="closeWin">×</button></header>
+<nav id="tools"><button data-id="0">简介(I)</button><button data-id="1">作品集(P)</button><button data-id="4">游戏(G)</button><button id="color">换壁纸(W)</button></nav>
+<div id="content" class="sunken"></div>
+<footer><span id="status"></span><span>DQ Desktop 2000</span></footer>
+</main>
+<nav id="menu" class="raised" hidden aria-label="开始菜单"></nav>
+<aside><button id="start" aria-expanded="false">开始</button><button id="task"></button><time class="sunken"></time></aside>
+<noscript><a href="gallery.html">打开软件作品集</a></noscript>
+<script src="desk.js"></script></body></html>

@@ -1,0 +1,62 @@
+*{box-sizing:border-box}
+body{margin:0;background:#008080;font:14px Tahoma,"Microsoft YaHei",sans-serif;color:#111}
+button,a{cursor:pointer;color:inherit;font:inherit;text-decoration:none}
+button,.raised,aside,.sunken,footer span{background:#c0c0c0;border:none;box-shadow:inset 1px 1px white,inset -1px -1px #111,inset 2px 2px #ddd,inset -2px -2px #808080}
+button:active,.sunken,#task.on{box-shadow:inset 1px 1px #444,inset -1px -1px white,inset 2px 2px #888,inset -2px -2px #ddd}
+button:focus-visible,a:focus-visible{outline:1px dotted;outline-offset:-3px}
+svg{width:36px;height:36px;flex:none;vertical-align:middle}
+#icons{display:flex;flex-flow:column wrap;align-content:start;height:calc(100dvh - 40px);padding:12px 5px;gap:4px}
+#icons>*{background:none;box-shadow:none;color:white;width:92px;height:84px;text-shadow:1px 1px #111;display:grid;justify-items:center;align-content:center;gap:5px;font-size:13px}
+#icons>*:hover{background:#00008066;outline:1px dotted white}
+main{position:fixed;left:50%;top:calc(50% - 18px);transform:translate(-50%,-50%);width:min(700px,100vw - 210px);height:min(475px,100dvh - 60px);padding:4px;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+main.full{inset:0!important;transform:none;width:100%;height:calc(100dvh - 38px)}
+header,aside,#tools,footer,#title,#task,#start,time,#menu>*{display:flex;align-items:center;gap:4px}
+header{background:linear-gradient(90deg,#000080,#1084d0);padding:4px;cursor:move;touch-action:none;user-select:none}
+#title{flex:1;color:white;font-weight:bold}
+header button{width:21px;height:20px;font:bold 17px/17px Arial;padding:0}
+#tools{padding:3px 0}
+#tools button{background:none;box-shadow:none;padding:4px 9px;font-size:13px}
+#tools button:hover,#menu>*:hover,.file:hover{background:navy;color:white}
+#content{background:white;flex:1;overflow:auto;padding:2px}
+.intro{display:grid;grid-template-columns:34% auto;min-height:100%}
+.art{background:#081751 url(city.svg) center bottom/cover;image-rendering:pixelated;color:white;padding:25px 19px;font:bold 24px/1.1 Georgia}
+.art small{display:block;font:12px monospace;letter-spacing:3px;margin-top:9px;color:#b5eaff}
+article{align-self:center;padding:20px 7%}
+h1{font: bold 31px Tahoma,sans-serif;letter-spacing:-1px;color:navy;margin:0 0 7px}
+p{line-height:1.75;margin:12px 0;color:#343434}
+b{color:#065858}
+.file{display:flex;align-items:center;gap:12px;padding:8px 6px;border-top:1px dotted #999;font-weight:bold}
+.file small{display:block;font-weight:400;margin-top:4px}
+.file:after{content:'›';margin-left:auto;font-size:22px}
+.links{display:flex;gap:9px;margin-top:15px}
+.links a{padding:7px 15px}
+footer{margin-top:4px;font-size:12px}
+footer span{padding:4px 7px;box-shadow:inset 1px 1px #888,inset -1px -1px white}
+footer span:first-child{flex:1}
+aside{position:fixed;bottom:0;left:0;right:0;padding:5px;height:38px}
+aside>*{height:100%;font-weight:bold}
+#task{width:min(200px,48vw);font-size:13px}
+#task.on{background:#eee}
+#start{font-size:16px}
+aside svg,header svg{width:19px;height:19px}
+time{margin-left:auto;padding:0 10px;font:13px Tahoma,sans-serif}
+#menu{position:fixed;bottom:36px;left:3px;width:217px;padding:4px 4px 4px 34px;max-height:calc(100dvh - 39px);overflow:auto}
+#menu:before{content:'DQ Desktop 2000';position:absolute;inset:4px auto 4px 4px;writing-mode:vertical-rl;transform:rotate(180deg);background:linear-gradient(blue,navy);color:white;font:bold 19px/29px Arial;padding:9px 0}
+#menu>*{width:100%;padding:5px 9px;gap:12px;box-shadow:none}
+.game{text-align:center;background:silver;min-height:100%;padding:9px}
+.game button{min-width:42px;padding:7px 10px}
+canvas,#cards{display:grid;margin:9px auto;width:min(258px,90%);aspect-ratio:1;grid-template-columns:repeat(4,1fr);gap:3px;touch-action:none}
+#cards button{padding:0}
+#cards button.open{background:white;box-shadow:none}
+@media(max-width:760px){
+main{width:calc(100% - 14px);height:min(550px,100dvh - 55px)}
+.intro{display:block}
+.art{height:105px;background-position:right 58%;background-size:50% auto;text-shadow:1px 1px navy;padding:14px}
+article{padding:16px}
+h1{font-size:26px}
+#tools button{padding:4px 5px}
+#icons{flex-flow:row wrap;align-content:flex-start}
+#icons>*{width:29vw}
+footer span+span{display:none}
+}
