@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 256">
+<defs>
+<pattern id="grid" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M0 10L20 0L40 10L20 20Z" stroke="#bed7ea" fill="none"/></pattern>
+<g id="room" stroke="#183486" stroke-linejoin="round">
+<path fill="#4373cb" d="M0 0v42l64 32V32Z"/>
+<path fill="#c9e8ff" d="M64 32v42l64-32V0Z"/>
+<path fill="#fff" d="M0 0l64-32 64 32-64 32Z"/>
+<path fill="#142e6c" d="M8 14v18l48 24V38ZM72 38v26l48-24V14Z"/>
+<path stroke="white" d="M24 22v18m16-10v18m48-18v26m16-34v26"/>
+</g></defs>
+<rect width="540" height="256" fill="#f5fbff"/><rect width="540" height="256" fill="url(#grid)"/>
+<path fill="#d0eccc" stroke="#15356e" d="M78 128L270 32L462 128L270 224Z"/>
+<use href="#room" x="206" y="32"/><use href="#room" x="142" y="64"/><use href="#room" x="270" y="64"/><use href="#room" x="78" y="96"/><use href="#room" x="334" y="96"/>
+<path fill="#ffbf56" stroke="#173680" d="M158 168l16-8 96 48 96-48 16 8-112 56Z"/>
+<path stroke="#173680" d="M174 168v8m48 16v8m48 16v8m48-32v8m48-32v8"/>
+<text x="15" y="237" font-family="monospace" fill="#14377a">01 / COURTYARD</text></svg>

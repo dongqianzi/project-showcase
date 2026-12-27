@@ -5,13 +5,13 @@
 <link rel="stylesheet" href="desk.css">
 <body>
 <nav id="icons" aria-label="桌面"></nav>
-<main id="win" class="raised">
-<header id="bar"><span id="title"></span><button aria-label="最小化" id="mini">_</button><button aria-label="最大化" id="max">□</button><button aria-label="关闭" id="closeWin">×</button></header>
-<nav id="tools"><button data-id="0">简介(I)</button><button data-id="1">作品集(P)</button><button data-id="4">游戏(G)</button><button id="color">换壁纸(W)</button></nav>
-<div id="content" class="sunken"></div>
-<footer><span id="status"></span><span>DQ Desktop 2000</span></footer>
-</main>
+<template id="frame"><main class="win raised">
+<header class="bar"><span class="title"></span><button aria-label="最小化" class="mini">_</button><button aria-label="最大化" class="max">□</button><button aria-label="关闭" class="closeWin">×</button></header>
+<nav class="tools"><button data-id="0">简介(I)</button><button data-id="1">作品集(P)</button><button data-id="7">电脑(G)</button><button class="color">换壁纸(W)</button></nav>
+<div class="content sunken"></div>
+<footer><span class="status"></span><span>DQ Desktop 2000</span></footer>
+</main></template>
 <nav id="menu" class="raised" hidden aria-label="开始菜单"></nav>
-<aside><button id="start" aria-expanded="false">开始</button><button id="task"></button><time class="sunken"></time></aside>
+<aside><button id="start" aria-expanded="false">开始</button><div id="tasks"></div><button id="reveal" title="显示桌面">▤</button><time class="sunken"></time></aside>
 <noscript><a href="gallery.html">打开软件作品集</a></noscript>
 <script src="desk.js"></script></body></html>
