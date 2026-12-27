@@ -99,7 +99,23 @@ function openApp(id){
   win.classList.add('viewer')
   content.innerHTML='<iframe title="'+apps[id]+'" src="'+urls[id]+'"></iframe>'
   find('tools').insertAdjacentHTML('beforeend','<a target="_blank" rel="noopener" href="'+urls[id]+'">独立打开 ↗</a>')
-  content.firstChild.onload=()=>{content.firstChild.contentDocument?.addEventListener('pointerdown',()=>front(w))}
+  content.firstChild.onload=()=>{
+   const frameDoc=content.firstChild.contentDocument
+   if(!frameDoc)return
+   frameDoc.addEventListener('pointerdown',()=>front(w))
+   frameDoc.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]')
+    if(!a||a.target||e.metaKey||e.ctrlKey)return
+    const to=new URL(a.href)
+    if(to.origin!==location.origin||to.hash)return
+    const index=urls.findIndex(u=>u&&new URL(u,location.href).pathname===to.pathname)
+    if(to.pathname===new URL('./',location.href).pathname||index===1){
+     e.preventDefault();openApp(1)
+    }else if([2,3,11].includes(index)){
+     e.preventDefault();openApp(index)
+    }
+   })
+  }
  }else if(id===0){
  content.innerHTML='<div class="intro"><div class="art">Portfolio<small>东子 / 2000</small></div><article><h1>东子</h1><b>建筑学 × 计算机科学</b><p>从建筑图纸到软件界面，我关注人们怎样使用空间，也关注他们怎样使用系统。</p>'+link(2,'校园作业管理 · Java / Spring Boot')+link(3,'智能家居控制 · Vue 3 / Pinia')+link(11,'酒店管理系统 · Python / SQLite · 重做版')+'<div class="links"><a class="raised" data-id="1" href="gallery.html">查看作品集</a><a class="raised" href="'+urls[6]+'">GitHub 源码</a></div></article></div>'
  }else if(id===4)snake(content,w)
@@ -156,7 +172,7 @@ function memory(content){
 }
 const keys=['ArrowUp','ArrowLeft','ArrowDown','ArrowRight']
 document.onkeydown=e=>{
- if(e.altKey){const k=e.key.toLowerCase();if(["i","p","g","w"].includes(k)){e.preventDefault();document.querySelectorAll(".tools button")[["i","p","g","w"].indexOf(k)].click();return}}
+ if(e.altKey){const k=e.key.toLowerCase();if(["i","p","g","w"].includes(k)){e.preventDefault();k==='w'?wallpaper():openApp({i:0,p:1,g:7}[k]);return}}
  if(e.key==='Escape'){menu.hidden=true;$('start').setAttribute('aria-expanded','false')}
  if(active?.move&&keys.includes(e.key)){e.preventDefault();active.move(keys.indexOf(e.key))}
 }
