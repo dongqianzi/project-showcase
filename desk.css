@@ -42,7 +42,7 @@ aside>*{height:100%;font-weight:bold}
 aside svg,header svg{width:19px;height:19px}
 time{margin-left:auto;padding:0 10px;font:13px Tahoma,sans-serif}
 #menu{position:fixed;bottom:36px;left:3px;width:217px;padding:4px 4px 4px 34px;max-height:calc(100dvh - 39px);overflow:auto}
-#menu:before{content:'DQ Desktop 2000';position:absolute;inset:4px auto 4px 4px;writing-mode:vertical-rl;transform:rotate(180deg);background:linear-gradient(blue,navy);color:white;font:bold 19px/29px Arial;padding:9px 0}
+#menu:before{content:'东子 · 2000';position:absolute;inset:4px auto 4px 4px;writing-mode:vertical-rl;transform:rotate(180deg);background:linear-gradient(blue,navy);color:white;font:bold 19px/29px Arial;padding:9px 0}
 #menu>*{width:100%;padding:5px 9px;gap:12px;box-shadow:none}
 .game{text-align:center;background:silver;min-height:100%;padding:9px}
 .game button{min-width:42px;padding:7px 10px}
@@ -106,3 +106,64 @@ figure img{display:block;width:100%;max-height:260px;margin-bottom:8px}
 .win:is([data-app="4"],[data-app="5"],[data-app="9"]):not(.full){width:386px}
 .win[data-app="7"]:not(.full){width:min(590px,95vw);height:min(421px,100dvh - 54px)}
 }
+.quick{position:fixed;z-index:2147483647;padding:4px;width:165px}
+.quick button{display:block;width:100%;text-align:left;box-shadow:none;padding:7px 14px}
+.quick button:hover{background:navy;color:white}
+#icons>*{user-select:none}
+#menu>*{padding-block:3px}
+.win[data-app="0"] article{padding-block:10px}
+.win[data-app="0"] p{margin:8px 0}
+.win[data-app="0"] .file{padding-block:6px}
+@media(min-width:761px){
+.win[data-app="0"]:not(.full){height:min(506px,100dvh - 56px)}
+.win:not(.full) .content{min-height:0}
+}
+@media(max-width:760px){
+.win[data-app="0"]:not(.full){height:min(610px,100dvh - 55px)}
+.art{height:93px}
+}
+.fast{position:fixed;right:12px;top:10px;padding:7px 14px}
+#boot{position:fixed;inset:0;display:grid;align-content:center;justify-items:center;gap:24px;background:#081642;color:white;z-index:2147483647}
+#boot b{font:italic bold 28px Georgia}
+#boot button{color:black;padding:8px}
+#boot progress{width:250px;accent-color:cyan}
+.extra,.drive{padding:12px}
+.extra button,.drive button{padding:7px 14px}
+.extra textarea{display:block;width:100%;height:80%;margin-top:10px;font:16px monospace}
+.shell{background:#111!important;color:#b0ffac;font:16px monospace}
+.shell pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.shell input{max-width:60%;background:none;border:0;color:white;font:inherit}
+.month,.tiles,.walls{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:10px auto}
+.month span{padding:10px 0;background:#efefef}
+.month .today{background:navy;color:white}
+.tiles{grid-template-columns:repeat(4,1fr);max-width:245px;aspect-ratio:1}
+.tiles strong{display:grid;place-items:center;font-size:21px}
+.walls{grid-template-columns:repeat(2,1fr)}
+.walls button{height:73px;color:white;text-shadow:1px 1px black}
+.extra canvas{aspect-ratio:300/260}
+#menu svg{width:23px;height:23px}
+#menu>*{padding-block:4px}
+#menu{overscroll-behavior:contain}
+@media(min-width:761px){
+.win:not(.full){resize:both;overflow:hidden;min-width:340px;min-height:225px;max-height:calc(100dvh - 38px);max-width:100vw}
+.win.full{transform:none!important}
+#icons{gap:1px}
+#icons>*{height:min(8.8vh,75px);width:82px;touch-action:none}
+#icons svg{height:30px}
+}
+@media(max-width:760px){
+#icons{display:grid;grid-template-columns:repeat(4,1fr);padding-top:45px}
+#icons>*{width:100%;min-width:0;height:74px;font-size:12px}
+.win{top:calc(50% - 2px);max-height:calc(100dvh - 89px)}
+.win.full{max-height:none}
+.tools button{font-size:12px;padding:7px 4px}
+header button{width:26px;height:25px}
+.links{flex-wrap:wrap;gap:4px}
+.links a{padding:7px}
+.viewer:not(.full){height:calc(100dvh - 89px)}
+#menu{width:95%;padding-left:5px;display:grid;grid-template-columns:1fr 1fr}
+#menu:before{display:none}
+#menu>*{height:41px;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){#boot{display:none}}
+@media(min-width:761px){.win.full{width:100%!important;height:calc(100dvh - 38px)!important}}
