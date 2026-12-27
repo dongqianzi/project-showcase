@@ -2,6 +2,10 @@
 
 ## 课序与栖居 · 软件作品集
 
+首页模拟世纪之交的电脑桌面。默认打开简介，点击「作品集」查看[项目图文介绍](https://dongqianzi.github.io/project-showcase/gallery.html)。从「开始」可启动贪吃蛇与记忆翻牌。贪吃蛇支持方向键、触屏滑动和屏幕按钮。
+
+在 portfolio 目录启动下表中的本地服务后，从仓库根目录运行 `python3 checks/desktop.py` 可验证桌面交互，需安装 Playwright 和 Chromium。
+
 [打开作品集](https://dongqianzi.github.io/project-showcase/)　·　[课序交互演示](https://dongqianzi.github.io/project-showcase/campus/)　·　[栖居交互演示](https://dongqianzi.github.io/project-showcase/home/)
 
 两个使用 AI 辅助开发的个人课程项目，提供虚构数据、独立演示和可执行验证。
