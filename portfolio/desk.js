@@ -11,66 +11,118 @@ const shapes=[
 '<path fill="navy" d="M1 3H19V17H1Z"/><path stroke="lime" fill="none" d="M4 7L7 10L4 13M9 13H15"/>',
 '<path fill="#ffdf46" d="M1 6L10 1L19 6L10 11Z"/><path fill="#457afa" d="M1 6L10 11V19L1 14Z"/><path fill="#24bd73" d="M19 6L10 11V19L19 14Z"/>'
 ]
-const icon=i=>'<svg aria-hidden="true" viewBox="0 0 20 20" stroke="#111" shape-rendering="crispEdges">'+shapes[i]+'</svg>'
+const icon=i=>'<svg aria-hidden="true" viewBox="0 0 20 20" stroke="#111" shape-rendering="crispEdges">'+shapes[i===-1?7:i>=7?i+1:i]+'</svg>'
 function link(i,desc=''){
  const tag=urls[i]?'a':'button'
  return '<'+tag+(urls[i]?' href="'+urls[i]+'"':' data-id="'+i+'"')+(desc?' class="file"':'')+'>'+icon(i)+'<span>'+apps[i]+(desc?'<small>'+desc+'</small>':'')+'</span></'+tag+'>'
 }
-const win=$('win'),content=$('content'),task=$('task'),menu=$('menu')
-menu.innerHTML=$('icons').innerHTML=apps.map((_,i)=>link(i)).join('')
-$('start').insertAdjacentHTML('afterbegin',icon(7))
-let timer,move,drag
-function visible(show){
- win.hidden=!show
- task.classList.toggle('on',show)
- if(!show){if($('play')?.textContent==='暂停')$('play').click();clearInterval(timer)}
+apps.push('我的电脑','画图','探雷','计算器')
+shapes.push(shapes[0].replace('teal','royalblue'),
+ '<path fill="white" d="M2 2H16V18H2Z"/><path fill="#ffae38" d="M5 16L6 12L16 2L19 5L9 15Z"/><path stroke="red" d="M4 6H10M4 8H7"/>',
+ '<path stroke-width="2" d="M1 10H19M10 1V19M3 3L17 17M17 3L3 17"/><circle cx="10" cy="10" r="6"/><path stroke="white" d="M7 8H10M7 9H9"/>',
+ '<path fill="#ccc" d="M3 1H17V19H3Z"/><path fill="#aacc77" d="M5 3H15V7H5Z"/><path stroke-dasharray="2 2" stroke-width="2" d="M5 10H15M5 13H15M5 16H15"/>')
+const menu=$('menu'),opened=new Map()
+const shortcuts=[7,0,1,2,3,6,8,10,4,5,9]
+menu.innerHTML=$('icons').innerHTML=shortcuts.map(i=>link(i)).join('')
+$('start').insertAdjacentHTML('afterbegin',icon(-1))
+let active,z=2,theme=0
+function front(w){
+ if(active!==w)active?.pause()
+ active=w
+ for(const item of opened.values()){
+  item.win.classList.toggle('inactive',w!==item)
+  item.task.classList.toggle('on',w===item)
+ }
+ if(w){w.win.hidden=false;w.win.style.zIndex=++z}
 }
-function openApp(i){
- clearInterval(timer);move=null
- visible(true);task.hidden=false
- $('title').innerHTML=task.innerHTML=icon(i)+apps[i]
- $('status').textContent=i===4?'方向键、滑动或点击箭头控制':i===5?'找出 8 对相同的图标':'2 个个人项目 · 演示使用虚构数据'
- if(!i)content.innerHTML='<div class="intro"><div class="art">Portfolio<small>DQ / 2000</small></div><article><h1>dongqianzi</h1><b>建筑学 × 计算机科学</b><p>你好，欢迎来到我的桌面。过去我用图纸设计空间，现在我用代码解决学习和生活中的小问题。</p>'+link(2,'校园作业管理 · Java / Spring Boot')+link(3,'智能家居控制 · Vue 3 / Pinia')+'<div class="links"><a class="raised" href="gallery.html">查看作品集</a><a class="raised" href="'+urls[6]+'">GitHub 源码</a></div></article></div>'
- else if(i===4)snake()
- else memory()
- content.scrollTop=0
+function hide(w,remove=false){
+ w.pause();w.win.hidden=true
+ if(remove){w.win.remove();w.task.remove();opened.delete(w.id)}
+ if(active===w)front([...opened.values()].filter(x=>!x.win.hidden).sort((a,b)=>b.win.style.zIndex-a.win.style.zIndex)[0])
 }
-function toggle(){visible(win.hidden)}
-task.onclick=toggle
-$('mini').onclick=toggle
-$('closeWin').onclick=()=>{visible(false);task.hidden=true;move=null}
-$('max').onclick=()=>{
- const full=win.classList.toggle('full')
- $('max').setAttribute('aria-label',full?'还原':'最大化')
+function openApp(id){
+ if(id===6)return window.open(urls[id],'_blank','noopener')
+ if(opened.has(id))return front(opened.get(id))
+ const win=$('frame').content.firstElementChild.cloneNode(true)
+ const find=s=>win.querySelector('.'+s)
+ const content=find('content'),bar=find('bar'),task=document.createElement('button')
+ const w={id,win,task,pause(){if(id===4&&$('play')?.textContent==='暂停')$('play').click()}}
+ opened.set(id,w)
+ document.body.append(win)
+ task.className='task';task.title=apps[id];$('tasks').append(task)
+ find('title').innerHTML=task.innerHTML=icon(id)+'<span>'+apps[id]+'</span>'
+ win.setAttribute('aria-label',apps[id])
+ win.dataset.app=id
+ if(!urls[id]&&innerWidth>850&&innerHeight>740){
+  const offset=[0,34,-38,60,-60][(opened.size-1)%5]
+  win.style.left='calc(50% + '+offset+'px)'
+  win.style.top='calc(50% - 18px + '+offset+'px)'
+ }
+ front(w)
+ win.onpointerdown=()=>{if(w!==active)front(w)}
+ task.onclick=()=>active===w?hide(w):front(w)
+ find('mini').onclick=()=>hide(w)
+ find('closeWin').onclick=()=>hide(w,true)
+ find('max').onclick=()=>{
+  const full=win.classList.toggle('full')
+  find('max').setAttribute('aria-label',full?'还原':'最大化')
+  find('max').textContent=full?'◱':'□'
+ }
+ bar.ondblclick=e=>{if(!e.target.closest('button'))find('max').click()}
+ let drag
+ bar.onpointerdown=e=>{
+  if(e.target.closest('button')||win.classList.contains('full'))return
+  drag=[e.clientX-win.offsetLeft,e.clientY-win.offsetTop]
+  bar.setPointerCapture(e.pointerId)
+ }
+ bar.onpointermove=e=>{
+  if(!drag)return
+  const x=win.offsetWidth/2,y=win.offsetHeight/2
+  win.style.left=Math.max(x,Math.min(innerWidth-x,e.clientX-drag[0]))+'px'
+  win.style.top=Math.max(y,Math.min(innerHeight-y-38,e.clientY-drag[1]))+'px'
+ }
+ bar.onlostpointercapture=()=>drag=null
+ find('status').textContent=['2 个个人项目 · 演示使用虚构数据','项目介绍与技术细节','模拟批改 · 虚构数据','模拟设备 · 本地数据','方向键或滑动控制','找出 8 对相同的图标','','浏览桌面程序和项目资料','本地画布 · 关闭前请保存','首步安全 · 右键或切换标记','标准模式'][id]
+ if(urls[id]){
+  win.classList.add('viewer')
+  content.innerHTML='<iframe title="'+apps[id]+'" src="'+urls[id]+'"></iframe>'
+  find('tools').insertAdjacentHTML('beforeend','<a target="_blank" rel="noopener" href="'+urls[id]+'">独立打开 ↗</a>')
+  content.firstChild.onload=()=>{content.firstChild.contentDocument?.addEventListener('pointerdown',()=>front(w))}
+ }else if(id===0){
+ content.innerHTML='<div class="intro"><div class="art">Portfolio<small>DQ / 2000</small></div><article><h1>dongqianzi</h1><b>建筑学 × 计算机科学</b><p>你好，欢迎来到我的桌面。过去我用图纸设计空间，现在我用代码解决学习和生活中的小问题。</p>'+link(2,'校园作业管理 · Java / Spring Boot')+link(3,'智能家居控制 · Vue 3 / Pinia')+'<div class="links"><a class="raised" data-id="1" href="gallery.html">查看作品集</a><a class="raised" href="'+urls[6]+'">GitHub 源码</a></div></article></div>'
+ }else if(id===4)snake(content,w)
+ else if(id===5)memory(content)
+ else if(id===7)explorer(content)
+ else if(id===8)paint(content)
+ else if(id===9)mines(content)
+ else if(id===10)calculator(content)
 }
-let theme=0
-$('color').onclick=()=>document.body.style.background=['#008080','#395a93','#58466c','#225648'][++theme%4]
+$('reveal').onclick=()=>{for(const w of opened.values())hide(w)}
+function wallpaper(){
+ const colors=['#008080','#395a93','#58466c','#225648','url(city.svg) center 60% / cover']
+ document.body.style.background=colors[++theme%colors.length]
+}
 document.onclick=e=>{
  const start=e.target.closest('#start')
  menu.hidden=start?!menu.hidden:true
  $('start').setAttribute('aria-expanded',!menu.hidden)
- const item=e.target.closest('[data-id]')
- if(item)openApp(+item.dataset.id)
+ if(e.target.closest('.color'))wallpaper()
+ const item=e.target.closest('[data-id],#icons a,#menu a,.file')
+ if(!item||e.ctrlKey||e.metaKey)return
+ const id=item.dataset.id===undefined?urls.indexOf(item.getAttribute('href')):+item.dataset.id
+ if(id<0||id===6&&item.tagName==='A')return
+ e.preventDefault()
+ if(item.closest('.game'))hide(opened.get(id),true)
+ openApp(id)
 }
-$('bar').onpointerdown=e=>{
- if(e.target.closest('button')||win.classList.contains('full'))return
- drag=[e.clientX-win.offsetLeft+win.offsetWidth/2,e.clientY-win.offsetTop+win.offsetHeight/2]
- $('bar').setPointerCapture(e.pointerId)
-}
-$('bar').onpointermove=e=>{
- if(!drag)return
- const x=win.offsetWidth/2,y=win.offsetHeight/2
- win.style.left=Math.max(x,Math.min(innerWidth-x,e.clientX-drag[0]+x))+'px'
- win.style.top=Math.max(y,Math.min(innerHeight-y-38,e.clientY-drag[1]+y))+'px'
-}
-$('bar').onlostpointercapture=()=>drag=null
-window.onresize=()=>win.style.left=win.style.top=''
+window.onresize=()=>opened.forEach(({win})=>win.style.left=win.style.top='')
+document.onvisibilitychange=()=>{if(document.hidden)active?.pause()}
 function clock(){document.querySelector('time').textContent=new Date().toTimeString().slice(0,5)}
 clock();setInterval(clock,10000)
-function memory(){
+function memory(content){
  let deck=Array.from({length:16},(_,i)=>i%8)
  for(let i=15;i;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
- content.innerHTML='<div class="game"><span id="score">0 次尝试</span>　<button data-id="5">重新洗牌</button><div id="cards"></div></div>'
+ content.innerHTML='<div class="game"><span id="pairs">0 次尝试</span>　<button data-id="5">重新洗牌</button><div id="cards"></div></div>'
  let first,locked=false,count=0,pairs=0
  deck.forEach((id,i)=>{
   const card=document.createElement('button')
@@ -83,17 +135,18 @@ function memory(){
    if(!first){first=card;return}
    if(first.innerHTML===card.innerHTML){pairs++;first=null}
    else{locked=true;setTimeout(()=>{hide(first);hide(card);locked=false;first=null},750)}
-   $('score').textContent=++count+' 次尝试 · '+(pairs===8?'全部配对成功':pairs+'/8')
+   $('pairs').textContent=++count+' 次尝试 · '+(pairs===8?'全部配对成功':pairs+'/8')
   }
  })
 }
 const keys=['ArrowUp','ArrowLeft','ArrowDown','ArrowRight']
 document.onkeydown=e=>{
- if(e.altKey){const k=e.key.toLowerCase();if(["i","p","g","w"].includes(k)){e.preventDefault();document.querySelectorAll("#tools button")[["i","p","g","w"].indexOf(k)].click();return}}
+ if(e.altKey){const k=e.key.toLowerCase();if(["i","p","g","w"].includes(k)){e.preventDefault();document.querySelectorAll(".tools button")[["i","p","g","w"].indexOf(k)].click();return}}
  if(e.key==='Escape'){menu.hidden=true;$('start').setAttribute('aria-expanded','false')}
- if(move&&!win.hidden&&keys.includes(e.key)){e.preventDefault();move(keys.indexOf(e.key))}
+ if(active?.move&&keys.includes(e.key)){e.preventDefault();active.move(keys.indexOf(e.key))}
 }
-function snake(){
+function snake(content,w){
+ let timer
  content.innerHTML='<div class="game"><span id="score">得分 0</span>　<button id="play">开始</button> <button data-id="4">重置</button><canvas width="252" height="252"></canvas>'+['↑','←','↓','→'].map((s,i)=>'<button data-dir="'+i+'">'+s+'</button>').join(' ')+'</div>'
  const board=content.querySelector('canvas'),ctx=board.getContext('2d'),play=$('play')
  let cells=[228,227,226],food=234,d=3,next=d,running=false,end=false
@@ -121,19 +174,110 @@ function snake(){
   draw()
  }
  play.onclick=()=>{
-  if(end){openApp(4);return $('play').click()}
+  if(end){snake(content,w);return $('play').click()}
   if(running)return pause()
   running=true;play.textContent='暂停';timer=setInterval(tick,175)
  }
- move=i=>{if((i+2)%4!==d)next=i;if(!running&&!end)play.click()}
- content.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>move(+b.dataset.dir))
+ w.move=i=>{if((i+2)%4!==d)next=i;if(!running&&!end)play.click()}
+ content.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>w.move(+b.dataset.dir))
  let start
  board.onpointerdown=e=>{start=[e.clientX,e.clientY];board.setPointerCapture(e.pointerId)}
  board.onpointerup=e=>{
   if(!start)return
   const x=e.clientX-start[0],y=e.clientY-start[1]
-  if(Math.max(Math.abs(x),Math.abs(y))>8)move(Math.abs(x)>Math.abs(y)?(x>0?3:1):(y>0?2:0))
+  if(Math.max(Math.abs(x),Math.abs(y))>8)w.move(Math.abs(x)>Math.abs(y)?(x>0?3:1):(y>0?2:0))
  }
  draw()
+}
+
+function explorer(c){
+ const groups={'项目':[0,1,2,3,6],'附件':[8,10],'游戏':[4,5,9],'图纸':[]}
+ c.innerHTML='<div class="folders">'+Object.keys(groups).map(k=>'<button>'+icon(1)+k+'</button>').join('')+'</div><div class="files"></div>'
+ const list=c.lastChild
+ for(const b of c.firstChild.children)b.onclick=()=>{
+  for(const other of c.firstChild.children)other.disabled=b===other
+  list.innerHTML=groups[b.textContent].map(i=>'<button data-id="'+i+'">'+icon(i)+apps[i]+'</button>').join('')||
+  '<figure><img src="study.svg" alt="模块化庭院轴测示意图"><figcaption>空间练习 01 · 庭院与连廊　／　本站原创示意图</figcaption></figure>'
+ }
+ c.firstChild.firstChild.click()
+}
+function paint(c){
+ c.classList.add('paint')
+ c.innerHTML='<div><input aria-label="画笔颜色" type="color" value="#000080"> <input aria-label="粗细" type="range" min="1" max="32" value="5"><button>撤销</button><button>清空</button><a class="raised" download="drawing.png">保存 PNG</a></div><canvas width="960" height="480"></canvas>'
+ const board=c.lastChild,ctx=board.getContext('2d'),[color,size]=c.querySelectorAll('input')
+ const undo=[]
+ function save(){if(undo.length>=10)undo.shift();undo.push(ctx.getImageData(0,0,960,480))}
+ function clear(){ctx.fillStyle='white';ctx.fillRect(0,0,960,480)}
+ clear()
+ c.querySelector('a').onclick=e=>e.currentTarget.href=board.toDataURL()
+ c.querySelector('button').onclick=()=>{if(undo.length)ctx.putImageData(undo.pop(),0,0)}
+ c.querySelector('button+button').onclick=()=>{save();clear()}
+ const xy=e=>[e.offsetX*960/board.clientWidth,e.offsetY*480/board.clientHeight]
+ board.onpointerdown=e=>{
+  save();board.setPointerCapture(e.pointerId)
+  ctx.lineCap=ctx.lineJoin='round';ctx.strokeStyle=color.value;ctx.lineWidth=+size.value
+  ctx.beginPath();ctx.moveTo(...xy(e));ctx.lineTo(...xy(e));ctx.stroke()
+ }
+ board.onpointermove=e=>{if(board.hasPointerCapture(e.pointerId)){ctx.lineTo(...xy(e));ctx.stroke()}}
+}
+function mines(c){
+ c.innerHTML='<div class="game"><button data-id="9">重开</button> <button aria-pressed="false">标记</button> <output>10 颗雷</output><div class="grid"></div></div>'
+ const grid=c.querySelector('.grid'),out=c.querySelector('output'),flag=c.querySelector('[aria-pressed]')
+ let done=false,mark=false
+ flag.onclick=()=>{mark=!mark;flag.setAttribute('aria-pressed',mark)}
+ const bombs=new Set(),seen=new Set(),flags=new Set()
+ const near=i=>Array.from({length:81},(_,j)=>j).filter(j=>Math.abs(i%9-j%9)<=1&&Math.abs(Math.floor(i/9)-Math.floor(j/9))<=1)
+ function reveal(i){
+  if(done||seen.has(i)||flags.has(i))return
+  if(!bombs.size)while(bombs.size<10){const j=Math.floor(Math.random()*81);if(!near(i).includes(j))bombs.add(j)}
+  if(bombs.has(i)){
+   done=true;out.value='触雷了'
+   bombs.forEach(j=>grid.children[j].textContent='✹')
+   grid.children[i].style.background='salmon';return
+  }
+  seen.add(i)
+  const n=near(i).filter(j=>bombs.has(j)).length
+  const b=grid.children[i];b.disabled=true;b.textContent=n||''
+  b.style.color=['','navy','green','red'][n]||'purple'
+  if(seen.size===71){done=true;out.value='全部排查成功！'}
+  if(!n)near(i).forEach(reveal)
+ }
+ for(let i=0;i<81;i++){
+  const b=document.createElement('button');grid.append(b)
+  b.setAttribute('aria-label','格子 '+(i+1))
+  function toggle(){
+   if(done||seen.has(i))return
+   if(flags.has(i))flags.delete(i);else if(flags.size<10)flags.add(i)
+   b.textContent=flags.has(i)?'⚑':''
+   out.value='剩余标记 '+(10-flags.size)
+  }
+  b.oncontextmenu=e=>{e.preventDefault();toggle()}
+  b.onclick=()=>mark?toggle():reveal(i)
+ }
+}
+function calculator(c){
+ c.innerHTML='<div class="calc"><output class="sunken">0</output></div>'
+ let value='0',previous=0,op='',fresh=true
+ const box=c.firstChild,out=box.firstChild
+ for(const key of 'C±←÷789×456−123+0.='.split('')){
+  const b=document.createElement('button');box.append(b);b.textContent=key
+  b.onclick=()=>{
+   if(key==='C')return calculator(c)
+   if(!Number.isFinite(+value))return
+   if(/[0-9.]/.test(key)){
+    if(fresh)value='0'
+    fresh=false
+    if(key==='.'&&!value.includes('.'))value+='.'
+    else if(key!=='.'&&value.length<14)value=value==='0'?key:value+key
+   }else if(key==='±')value=String(-Number(value))
+   else if(key==='←'){if(!fresh)value=value.slice(0,-1).replace(/^-$|^$/,'0')}
+   else{
+    const n=+value
+    if(op&&!fresh)value=String(+({'÷':previous/n,'×':previous*n,'−':previous-n,'+':previous+n}[op]).toPrecision(12))
+    previous=+value;op=key==='='?'':key;fresh=true
+   }
+   out.textContent=Number.isFinite(+value)?value:'错误 · 按 C'
+  }
+ }
 }
 openApp(0)

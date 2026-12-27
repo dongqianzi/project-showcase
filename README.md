@@ -2,7 +2,7 @@
 
 ## 课序与栖居 · 软件作品集
 
-首页模拟世纪之交的电脑桌面。默认打开简介，点击「作品集」查看[项目图文介绍](https://dongqianzi.github.io/project-showcase/gallery.html)。从「开始」可启动贪吃蛇与记忆翻牌。贪吃蛇支持方向键、触屏滑动和屏幕按钮。
+首页模拟世纪之交的电脑桌面。默认打开简介，点击「作品集」查看[项目图文介绍](https://dongqianzi.github.io/project-showcase/gallery.html)。可并排查看项目窗口，在任务栏切换应用，或点击时钟旁的按钮显示桌面。「我的电脑」收录项目、画图、计算器、贪吃蛇、记忆翻牌、探雷和原创庭院轴测示意图。画布只保存在当前窗口，关闭前可下载 PNG。贪吃蛇支持方向键、触屏滑动和屏幕按钮。
 
 在 portfolio 目录启动下表中的本地服务后，从仓库根目录运行 `python3 checks/desktop.py` 可验证桌面交互，需安装 Playwright 和 Chromium。
 
