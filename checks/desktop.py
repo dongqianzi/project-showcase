@@ -45,7 +45,7 @@ with sync_playwright() as api:
         assert p.evaluate('document.querySelector("figure img").naturalWidth>0')
         for name in ['作品集','课序','栖居']:
             launch(name)
-            p.frame_locator('iframe').locator('body').wait_for()
+            p.frame_locator('iframe').get_by_text({'作品集':'实现细节','课序':'教师端','栖居':'我的家'}[name],exact=True).first.wait_for(state='attached',timeout=12000)
             assert len(p.frame_locator('iframe').locator('body').inner_text())>10
             click('.closeWin')
         p.click('#reveal')
