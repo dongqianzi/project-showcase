@@ -38,3 +38,4 @@ nav a{white-space:nowrap}
 @media(max-width:820px){.intro{margin-bottom:22px}}
 @media(max-width:560px){.architecture{grid-template-columns:1fr}header{align-items:start}}
 @media(max-width:460px){nav a:last-child{display:inline}nav{width:100%;gap:18px;justify-content:start}.intro h1{font-size:clamp(32px,11vw,46px)}}
+.wy-art{display:grid;align-content:center;text-align:center;gap:14px;min-height:240px;border-radius:16px;background:radial-gradient(ellipse at bottom,#79589c,transparent 75%),#161635;color:white;font:42px Georgia,serif}.wy-art small{color:#eadcff;font-size:13px}

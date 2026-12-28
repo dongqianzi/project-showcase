@@ -42,7 +42,7 @@ aside>*{height:100%;font-weight:bold}
 aside svg,header svg{width:19px;height:19px}
 time{margin-left:auto;padding:0 10px;font:13px Tahoma,sans-serif}
 #menu{position:fixed;bottom:36px;left:3px;width:217px;padding:4px 4px 4px 34px;max-height:calc(100dvh - 39px);overflow:auto}
-#menu:before{content:'东子 · 2000';position:absolute;inset:4px auto 4px 4px;writing-mode:vertical-rl;transform:rotate(180deg);background:linear-gradient(blue,navy);color:white;font:bold 19px/29px Arial;padding:9px 0}
+#menu:before{content:'东子桌面';position:absolute;inset:4px auto 4px 4px;writing-mode:vertical-rl;transform:rotate(180deg);background:linear-gradient(blue,navy);color:white;font:bold 19px/29px Arial;padding:9px 0}
 #menu>*{width:100%;padding:5px 9px;gap:12px;box-shadow:none}
 .game{text-align:center;background:silver;min-height:100%;padding:9px}
 .game button{min-width:42px;padding:7px 10px}
@@ -167,3 +167,9 @@ header button{width:26px;height:25px}
 }
 @media(prefers-reduced-motion:reduce){#boot{display:none}}
 @media(min-width:761px){.win.full{width:100%!important;height:calc(100dvh - 38px)!important}}
+.skills{display:grid;grid-template-columns:max-content 1fr;gap:1px;background:#ccd4dc;border:1px solid #ccd4dc;line-height:1.65}
+.skills>*{margin:0;padding:6px 10px;background:white}
+.skills dt{background:#edf3f9;color:navy;font-weight:bold}
+.win[data-app="0"] .file{padding-block:4px}
+@media(min-width:761px){.win[data-app="0"]:not(.full){height:min(548px,100dvh - 56px)}}
+@media(max-width:500px){.skills{display:block}.win[data-app="0"] .art{height:65px;padding:6px 14px}.win[data-app="0"] .art small{margin-top:2px}}
