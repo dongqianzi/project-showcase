@@ -13,6 +13,7 @@ const shapes=[
 ]
 const icon=i=>'<svg aria-hidden="true" viewBox="0 0 20 20" stroke="#111" shape-rendering="crispEdges">'+shapes[i===-1?7:i>=7?i+1:i]+'</svg>'
 function link(i,desc=''){
+ if(i===20)return '<a class="'+(desc?'file':'external')+'" href="'+urls[i]+'" target="_blank" rel="noopener noreferrer">'+icon(i)+'<span>未央 ↗'+(desc?'<small>'+desc+'</small>':'')+'</span></a>'
  const tag=urls[i]?'a':'button'
  return '<'+tag+(urls[i]?' href="'+urls[i]+'"':' data-id="'+i+'"')+(desc?' class="file"':'')+'>'+icon(i)+'<span>'+apps[i]+(desc?'<small>'+desc+'</small>':'')+'</span></'+tag+'>'
 }
@@ -28,7 +29,10 @@ shapes.push('<path fill="#ffdc91" d="M2 6H18V19H2Z"/><path fill="#cc5037" d="M1 
 apps.push('记事本','日历','终端','消砖块','数字合并','显示设置','回收站','成长轨迹')
 const glyphs=['M5 6h10M5 9h10M5 12h8','M4 6h12M7 9h6v4H7Z','M5 6l4 4-4 4M10 14h5','M4 6h12M5 9h7M8 15h6','M10 5v10M5 10h10','M5 9h10M8 5v10','M4 6h12M7 8v7M10 8v7M13 8v7','M5 14l4-6 3 3 4-6']
 glyphs.forEach((d,i)=>shapes.push('<path fill="'+['#fff8b4','#fff','#09142c','#ff8057','#ffc746','#b2e4ff','#cee','#b7efae'][i]+'" d="M2 2H18V18H2Z"/><path stroke="'+(i===2?'lime':'navy')+'" fill="none" stroke-width="2" d="'+d+'"/>'))
-const shortcuts=[7,0,1,2,3,11,6,17,12,13,14,18,8,10,4,5,9,15,16,19]
+apps.push('未央')
+urls[20]='https://hiweiyang.top/'
+shapes.push('<path fill="#281d68" d="M1 2H19V18H1Z"/><path stroke="none" fill="#f5d9ff" d="M11 4L13 9L17 10L13 12L11 16L9 12L5 10L9 9Z"/><path stroke="white" d="M4 4v3M3 5h3"/>')
+const shortcuts=[7,0,1,2,3,11,6,17,12,13,14,18,8,10,4,5,9,15,16,19,20]
 menu.innerHTML=$('icons').innerHTML=shortcuts.map(i=>link(i)).join('')
 $('start').insertAdjacentHTML('afterbegin',icon(-1))
 let active,z=2,theme=0
@@ -47,7 +51,7 @@ function hide(w,remove=false){
  if(active===w)front([...opened.values()].filter(x=>!x.win.hidden).sort((a,b)=>b.win.style.zIndex-a.win.style.zIndex)[0])
 }
 function openApp(id){
- if(id===6)return window.open(urls[id],'_blank','noopener')
+ if(id===6||id===20)return window.open(urls[id],'_blank','noopener')
  if(opened.has(id))return front(opened.get(id))
  const win=$('frame').content.firstElementChild.cloneNode(true)
  const find=s=>win.querySelector('.'+s)
@@ -94,7 +98,7 @@ function openApp(id){
   }else if(e.clientY<10)find('max').click()
  }
  bar.onlostpointercapture=()=>drag=null
- find('status').textContent=['3 个项目 · 演示使用虚构数据','项目介绍与技术细节','模拟批改 · 虚构数据','模拟设备 · 本地数据','方向键或滑动控制','找出 8 对相同的图标','','浏览桌面程序和项目资料','本地画布 · 关闭前请保存','首步安全 · 右键或切换标记','标准模式','酒店管理系统 · 重做版 · 浏览器模拟'][id]
+ find('status').textContent=['4 个项目 · 未央在新窗口打开','项目介绍与技术细节','模拟批改 · 虚构数据','模拟设备 · 本地数据','方向键或滑动控制','找出 8 对相同的图标','','浏览桌面程序和项目资料','本地画布 · 关闭前请保存','首步安全 · 右键或切换标记','标准模式','酒店管理系统 · 重做版 · 浏览器模拟'][id]
  if(urls[id]){
   win.classList.add('viewer')
   content.innerHTML='<iframe title="'+apps[id]+'" src="'+urls[id]+'"></iframe>'
@@ -117,7 +121,7 @@ function openApp(id){
    })
   }
  }else if(id===0){
- content.innerHTML='<div class="intro"><div class="art">Portfolio<small>东子 / 2000</small></div><article><h1>东子</h1><b>建筑学 × 计算机科学</b><p>从建筑图纸到软件界面，我关注人们怎样使用空间，也关注他们怎样使用系统。</p>'+link(2,'校园作业管理 · Java / Spring Boot')+link(3,'智能家居控制 · Vue 3 / Pinia')+link(11,'酒店管理系统 · Python / SQLite · 重做版')+'<div class="links"><a class="raised" data-id="1" href="gallery.html">查看作品集</a><a class="raised" href="'+urls[6]+'">GitHub 源码</a></div></article></div>'
+ content.innerHTML='<div class="intro"><div class="art">Portfolio<small>DESKTOP</small></div><article><h1>东子</h1><b>建筑学 × 计算机科学</b><p>从建筑空间到软件交互，我关注人在其中的体验。</p>'+link(20,'AI 角色平台 · 长期记忆探索 · 早期体验')+link(2,'校园作业管理 · Java / Spring Boot')+link(3,'智能家居控制 · Vue 3 / JavaScript')+link(11,'酒店管理系统 · Python / SQLite')+'<div class="links"><a class="raised" data-id="1" href="gallery.html">查看作品集</a><a class="raised" href="'+urls[6]+'">GitHub 源码</a></div></article></div>'
  }else if(id===4)snake(content,w)
  else if(id===5)memory(content)
  else if(id===7)explorer(content)
@@ -141,7 +145,7 @@ document.onclick=e=>{
  const item=e.target.closest('[data-id],#icons a,#menu a,.file')
  if(!item||e.ctrlKey||e.metaKey)return
  const id=item.dataset.id===undefined?urls.indexOf(item.getAttribute('href')):+item.dataset.id
- if(id<0||id===6&&item.tagName==='A')return
+ if(id<0||(id===6||id===20)&&item.tagName==='A')return
  e.preventDefault()
  if(item.closest('.game'))hide(opened.get(id),true)
  openApp(id)
@@ -222,7 +226,7 @@ function snake(content,w){
 }
 
 function explorer(c){
- const groups={'项目':[0,1,2,3,11,6],'附件':[8,10,12,13,14,17,18],'游戏':[4,5,9,15,16],'图纸':[]}
+ const groups={'项目':[0,1,20,2,3,11,6],'附件':[8,10,12,13,14,17,18],'游戏':[4,5,9,15,16],'图纸':[]}
  c.innerHTML='<div class="drive">虚拟磁盘 C　/　东子　<button data-id="18">文件与回收站</button></div><div class="folders">'+Object.keys(groups).map(k=>'<button>'+icon(1)+k+'</button>').join('')+'</div><div class="files"></div>'
  const list=c.lastChild
  for(const b of c.querySelector(".folders").children)b.onclick=()=>{

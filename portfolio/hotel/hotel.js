@@ -65,7 +65,7 @@ $('export').onclick=()=>{
  a.download='泊岸结算.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 async function start(){
- if(local){$('mode').textContent='SQLite 本地版 · 重做版';state=await api()}
+ if(local){$('mode').textContent='SQLite 本地版';state=await api()}
  else{state=seed();try{const saved=JSON.parse(sessionStorage.getItem(key));if(saved&&Array.isArray(saved.rooms)&&saved.rooms.length===12&&saved.rooms.every((r,i)=>r.id===state.rooms[i].id&&r.rate===state.rooms[i].rate&&r.t===state.rooms[i].t&&[0,1,2,3].includes(r.s)&&Number.isInteger(r.n))&&Array.isArray(saved.bills)&&saved.bills.every(b=>[b.id,b.n,b.amount].every(Number.isSafeInteger)))state=saved}catch{}}
  draw()
 }
