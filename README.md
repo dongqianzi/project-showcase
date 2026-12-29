@@ -1,18 +1,24 @@
-# project-showcase
+# 东子桌面 3.0
 
-## 东子桌面 3.0 · 软件与空间设计
+[打开桌面](https://dongqianzi.github.io/project-showcase/)　·　[快速浏览](https://dongqianzi.github.io/project-showcase/gallery.html)　·　[未央早期体验](https://hiweiyang.top/)
 
-首页模拟世纪之交的电脑桌面。默认打开简介，点击「作品集」查看[项目图文介绍](https://dongqianzi.github.io/project-showcase/gallery.html)。可并排查看项目窗口，在任务栏切换应用，或点击时钟旁的按钮显示桌面。「我的电脑」收录项目、画图、计算器、贪吃蛇、记忆翻牌、探雷和原创庭院轴测示意图。画布只保存在当前窗口，关闭前可下载 PNG。贪吃蛇支持方向键、触屏滑动和屏幕按钮。
+这是我的软件、建筑与 AI 视觉作品集。可以在桌面上并排打开多个项目，也可以从下表直接进入演示。
 
-在 portfolio 目录启动下表中的本地服务后，从仓库根目录运行 `python3 checks/desktop.py` 可验证桌面交互，需安装 Playwright 和 Chromium。
+| 作品 | 可以试什么 | 技术与工具 |
+| --- | --- | --- |
+| [课序 · 校园作业](https://dongqianzi.github.io/project-showcase/campus/) | 提交作业、批改、核对班级名单和导出结果 | Java、Spring Boot、JPA、Apache POI |
+| [栖居 · 智能家居](https://dongqianzi.github.io/project-showcase/home/) | 选择阅读或离家场景，观察六台模拟设备的状态与估算功率 | Vue 3、Vite |
+| [泊岸 · 酒店前台](https://dongqianzi.github.io/project-showcase/hotel/) | 从预订走到退房，核对三晚房费与流水 | Python、SQLite |
+| [AI 创作室](https://dongqianzi.github.io/project-showcase/ai.html) | 浏览栖月的三组画面，观看 20 秒短片《这下，我们都在了》 | AI 图像生成、分镜与剪辑 |
+| [建筑作品集](https://dongqianzi.github.io/project-showcase/architecture.html) | 老城区改造、居住区设计、大二手绘作业 | SketchUp、AutoCAD、D5 Render、Lumion、Enscape、Adobe Photoshop（PS） |
 
-[打开作品集](https://dongqianzi.github.io/project-showcase/)　·　[课序交互演示](https://dongqianzi.github.io/project-showcase/campus/)　·　[栖居交互演示](https://dongqianzi.github.io/project-showcase/home/)
+课序、栖居为个人课程项目，泊岸为重做版。开发使用 AI 辅助。网页演示使用虚构数据，课序和泊岸的服务端可在本机运行。
 
-课序、栖居为个人课程项目，泊岸为重做版。开发使用 AI 辅助，演示均用虚构数据。
+## 桌面操作与本地运行
 
-[泊岸酒店演示](https://dongqianzi.github.io/project-showcase/hotel/) · [本地版架构和验证](hotel/README.md)
+拖动标题栏可将窗口吸附到左右两侧。手机上可用开始菜单切换项目。记事本和图标布局保存在当前浏览器，请避免输入敏感信息。画图窗口关闭前可下载 PNG。
 
-启动时可直接快速浏览作品。拖动标题栏至左右边缘吸附，右下角缩放。右键排列图标，在显示设置选择壁纸。手机用开始菜单切换。记事本和布局使用浏览器本地存储，避免输入敏感信息。模拟终端输入 help 查看命令。建筑图为原创空间示意练习。按上文启动静态站后运行 `python3 checks/v3.py` 测试新功能。
+进入 `portfolio` 目录，运行 `python3 -m http.server 9000 --bind 127.0.0.1`，访问 http://127.0.0.1:9000/ 。在仓库根目录运行 `python3 checks/desktop.py` 和 `python3 checks/v3.py` 可检查桌面交互，需安装 Playwright 和 Chromium。
 
 ![东子桌面](desktop.png)
 
@@ -20,6 +26,7 @@
 | --- | --- | --- |
 | [校园作业管理](campus-homework/README.md) | Spring Boot、JPA、Thymeleaf、Apache POI | 跨班访问、Excel 与 ZIP 内容、评分和会话 |
 | [智能家居](smart-home-ui/README.md) | Vue 3 与浏览器本地模拟层 | 设备联动、定时、存储及重置 |
+| [酒店前台](hotel/README.md) | Python 与 SQLite | 房态转换、重复结算及回滚 |
 | [静态作品集](portfolio/index.html) | 在 portfolio 下执行 python3 -m http.server 9000 --bind 127.0.0.1 | 访问 http://127.0.0.1:9000/ |
 | [浏览器回归](checks/browser.py) | 下方说明 | 1340 与 390 像素视口 |
 
