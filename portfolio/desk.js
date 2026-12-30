@@ -13,7 +13,7 @@ const shapes=[
 ]
 const icon=i=>'<svg aria-hidden="true" viewBox="0 0 20 20" stroke="#111" shape-rendering="crispEdges">'+shapes[i===-1?7:i>=7?i+1:i]+'</svg>'
 function link(i,desc=''){
- if(i===20)return '<a class="'+(desc?'file':'external')+'" href="'+urls[i]+'" target="_blank" rel="noopener noreferrer">'+icon(i)+'<span>未央 ↗'+(desc?'<small>'+desc+'</small>':'')+'</span></a>'
+ if(i===20||i===23)return '<a class="'+(desc?'file':'external')+'" href="'+urls[i]+'" target="_blank" rel="noopener noreferrer">'+icon(i)+'<span>'+apps[i]+' ↗'+(desc?'<small>'+desc+'</small>':'')+'</span></a>'
  const tag=urls[i]?'a':'button'
  return '<'+tag+(urls[i]?' href="'+urls[i]+'"':' data-id="'+i+'"')+(desc?' class="file"':'')+'>'+icon(i)+'<span>'+apps[i]+(desc?'<small>'+desc+'</small>':'')+'</span></'+tag+'>'
 }
@@ -35,7 +35,10 @@ shapes.push('<path fill="#281d68" d="M1 2H19V18H1Z"/><path stroke="none" fill="#
 apps.push('AI 创作室','建筑作品集')
 urls.push('ai.html','architecture.html')
 shapes.push(shapes[21].replace('#281d68','#b33176'),shapes[3].replace('#fa5240','#daa260'))
-const shortcuts=[7,0,1,2,3,11,21,22,6,17,12,13,14,18,8,10,4,5,9,15,16,19,20]
+apps.push('断潮令')
+urls[23]='tide/index.html'
+shapes.push('<path fill="#103855" d="M1 1H19V19H1Z"/><path fill="#ffc56d" d="M3 13H17L14 17H6Z"/><path fill="#ec6648" d="M10 3L4 11H10Z"/><path fill="#fff2bf" d="M11 5V11H16Z"/>')
+const shortcuts=[7,0,1,2,3,11,21,22,23,6,17,12,13,14,18,8,10,4,5,9,15,16,19,20]
 menu.innerHTML=$('icons').innerHTML=shortcuts.map(i=>link(i)).join('')
 $('start').insertAdjacentHTML('afterbegin',icon(-1))
 let active,z=2,theme=0
@@ -54,7 +57,7 @@ function hide(w,remove=false){
  if(active===w)front([...opened.values()].filter(x=>!x.win.hidden).sort((a,b)=>b.win.style.zIndex-a.win.style.zIndex)[0])
 }
 function openApp(id){
- if(id===6||id===20)return window.open(urls[id],'_blank','noopener')
+ if(id===6||id===20||id===23)return window.open(urls[id],'_blank','noopener')
  if(opened.has(id))return front(opened.get(id))
  const win=$('frame').content.firstElementChild.cloneNode(true)
  const find=s=>win.querySelector('.'+s)
@@ -101,7 +104,7 @@ function openApp(id){
   }else if(e.clientY<10)find('max').click()
  }
  bar.onlostpointercapture=()=>drag=null
- find('status').textContent=['作品导航 · 未央在新窗口打开','项目介绍与技术细节','模拟批改 · 虚构数据','模拟设备 · 本地数据','方向键或滑动控制','找出 8 对相同的图标','','浏览桌面程序和项目资料','本地画布 · 关闭前请保存','首步安全 · 右键或切换标记','标准模式','酒店管理系统 · 重做版 · 浏览器模拟'][id] || apps[id]
+ find('status').textContent=['作品导航 · 未央和断潮令在新窗口打开','项目介绍与技术细节','模拟批改 · 虚构数据','模拟设备 · 本地数据','方向键或滑动控制','找出 8 对相同的图标','','浏览桌面程序和项目资料','本地画布 · 关闭前请保存','首步安全 · 右键或切换标记','标准模式','酒店管理系统 · 重做版 · 浏览器模拟'][id] || apps[id]
  if(urls[id]){
   win.classList.add('viewer')
   content.innerHTML='<iframe title="'+apps[id]+'" src="'+urls[id]+'"></iframe>'
@@ -124,7 +127,7 @@ function openApp(id){
    })
   }
  }else if(id===0){
- content.innerHTML='<div class="intro"><div class="art">Portfolio<small>DESKTOP</small></div><article><h1>东子</h1><b>建筑学 × 计算机科学</b><p>从建筑空间到软件交互，我关注人在其中的体验。</p>'+link(20,'AI 角色平台 · 长期记忆探索 · 早期体验')+link(2,'校园作业管理 · Java / Spring Boot')+link(3,'智能家居控制 · Vue 3 / JavaScript')+link(11,'酒店管理系统 · Python / SQLite')+link(21,'AI 创作室')+link(22,'建筑作品集')+'<div class="links"><a class="raised" data-id="1" href="gallery.html">查看作品集</a><a class="raised" href="'+urls[6]+'">GitHub 源码</a></div></article></div>'
+ content.innerHTML='<div class="intro"><div class="art">Portfolio<small>DESKTOP</small></div><article><h1>东子</h1><b>建筑学 × 计算机科学</b><p>从建筑空间到软件交互，我关注人在其中的体验。</p>'+link(20,'AI 角色平台 · 长期记忆探索 · 早期体验')+link(2,'校园作业管理 · Java / Spring Boot')+link(3,'智能家居控制 · Vue 3 / JavaScript')+link(11,'酒店管理系统 · Python / SQLite')+link(21,'AI 创作室')+link(22,'建筑作品集')+link(23,'双路策略游戏 · Canvas')+'<div class="links"><a class="raised" data-id="1" href="gallery.html">查看作品集</a><a class="raised" href="'+urls[6]+'">GitHub 源码</a></div></article></div>'
  }else if(id===4)snake(content,w)
  else if(id===5)memory(content)
  else if(id===7)explorer(content)
@@ -148,7 +151,7 @@ document.onclick=e=>{
  const item=e.target.closest('[data-id],#icons a,#menu a,.file')
  if(!item||e.ctrlKey||e.metaKey)return
  const id=item.dataset.id===undefined?urls.indexOf(item.getAttribute('href')):+item.dataset.id
- if(id<0||(id===6||id===20)&&item.tagName==='A')return
+ if(id<0||(id===6||id===20||id===23)&&item.tagName==='A')return
  e.preventDefault()
  if(item.closest('.game'))hide(opened.get(id),true)
  openApp(id)
@@ -229,7 +232,7 @@ function snake(content,w){
 }
 
 function explorer(c){
- const groups={'项目':[0,1,20,2,3,11,21,22,6],'附件':[8,10,12,13,14,17,18],'游戏':[4,5,9,15,16],'图纸':[]}
+ const groups={'项目':[0,1,20,2,3,11,21,22,23,6],'附件':[8,10,12,13,14,17,18],'游戏':[23,4,5,9,15,16],'图纸':[]}
  c.innerHTML='<div class="drive">虚拟磁盘 C　/　东子　<button data-id="18">文件与回收站</button></div><div class="folders">'+Object.keys(groups).map(k=>'<button>'+icon(1)+k+'</button>').join('')+'</div><div class="files"></div>'
  const list=c.lastChild
  for(const b of c.querySelector(".folders").children)b.onclick=()=>{
@@ -322,7 +325,7 @@ try{theme=Number(localStorage.getItem('dz.theme')||0)-1;wallpaper()}catch{}
 const quick=document.createElement('nav')
 quick.className='raised quick'
 quick.hidden=true
-quick.innerHTML='<button data-id="1">作品集</button><button data-id="11">泊岸酒店</button><button data-id="21">AI 创作室</button><button data-id="22">建筑作品集</button><button class="color">切换壁纸</button><button id="sort">排列图标</button><button data-id="17">显示设置</button><button id="all">显示桌面</button>'
+quick.innerHTML='<button data-id="1">作品集</button><button data-id="11">泊岸酒店</button><button data-id="21">AI 创作室</button><button data-id="22">建筑作品集</button><button data-id="23">断潮令 ↗</button><button class="color">切换壁纸</button><button id="sort">排列图标</button><button data-id="17">显示设置</button><button id="all">显示桌面</button>'
 document.body.append(quick)
 $('all').onclick=()=>$('reveal').click()
 document.addEventListener('contextmenu',e=>{

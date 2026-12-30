@@ -173,3 +173,7 @@ header button{width:26px;height:25px}
 .win[data-app="0"] .file{padding-block:4px}
 @media(min-width:761px){.win[data-app="0"]:not(.full){height:min(548px,100dvh - 56px)}}
 @media(max-width:500px){.skills{display:block}.win[data-app="0"] .art{height:65px;padding:6px 14px}.win[data-app="0"] .art small{margin-top:2px}}
+.win:has(.intro):not(.full){height:min(630px,100dvh - 58px)}
+.intro .file{padding-block:6px}
+.intro article{padding-block:14px}
+@media(max-width:800px){.win:has(.intro):not(.full){height:min(710px,100dvh - 54px)}}

@@ -11,6 +11,9 @@
 | [泊岸 · 酒店前台](https://dongqianzi.github.io/project-showcase/hotel/) | 从预订走到退房，核对三晚房费与流水 | Python、SQLite |
 | [AI 创作室](https://dongqianzi.github.io/project-showcase/ai.html) | 浏览栖月的三组画面，观看 20 秒短片《这下，我们都在了》 | AI 图像生成、分镜与剪辑 |
 | [建筑作品集](https://dongqianzi.github.io/project-showcase/architecture.html) | 老城区改造、居住区设计、大二手绘作业 | SketchUp、AutoCAD、D5 Render、Lumion、Enscape、Adobe Photoshop（PS） |
+| [断潮令 · TideEdict](https://dongqianzi.github.io/project-showcase/tide/) | 组建八张牌的卡组，体验双路攻防和 21 站远征 | JavaScript、Canvas、Web Audio |
+
+**断潮令试玩版**　建议电脑或横屏打开，先选「电脑陪练」，选牌后点击上桥或下桥。网页提供单机与同屏模式，进度保存在当前浏览器。公开目录 `portfolio/tide` 只包含独立网页版和封面。桌面端局域网开房不在网页上提供。
 
 课序、栖居为个人课程项目，泊岸为重做版。开发使用 AI 辅助。网页演示使用虚构数据，课序和泊岸的服务端可在本机运行。
 

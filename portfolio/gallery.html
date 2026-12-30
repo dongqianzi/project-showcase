@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="东子的个人作品集。在线体验课程作业批改、智能家居与酒店管理。">
+<meta name="description" content="东子的个人作品集。在线体验课程作业批改、智能家居、酒店管理与策略游戏。">
 <title>东子 · 软件作品集</title>
 <link rel="stylesheet" href="folio.css"><style>header,header nav{flex-wrap:wrap}</style></head>
 <body>
@@ -12,7 +12,7 @@
  <div class="copy">
  <small>软件开发作品集</small>
  <h1>从空间设计<br>到软件开发<span>。</span></h1>
- <p>建筑学与计算机科学背景。从作业批改、整屋设备联动，到酒店前台的房态流转。另有正在探索长期记忆的 AI 角色平台「未央」。</p>
+ <p>建筑学与计算机科学背景。从作业批改、整屋设备联动，到酒店前台的房态流转。也可以试玩双路策略游戏《断潮令》。另有正在探索长期记忆的 AI 角色平台「未央」。</p>
  <div class="actions"><a href="campus/">体验作业批改</a><a href="home/">控制智能家居</a></div>
  </div>
  <svg class="drawing" viewBox="0 0 540 440" aria-label="教学楼和住宅的轴测插画" role="img">
@@ -60,13 +60,18 @@
 <div class="actions project-links"><a href="hotel/">试用泊岸</a><a target="_blank" rel="noopener" href="https://github.com/dongqianzi/project-showcase/tree/main/hotel">查看源码与测试</a></div></div>
 <figure><img loading="lazy" src="hotel.png" alt="泊岸酒店前台房态看板"><figcaption>Python 本地版 · 虚构房态</figcaption></figure></article>
 <div class="actions project-links"><a href="ai.html">AI 创作室 ↗</a><a href="architecture.html">建筑作品集 ↗</a></div>
-<p>建筑可视化 · D5 Render / Lumion / Enscape　·　图像后期 Adobe Photoshop（PS）</p></section>
+<p>建筑可视化 · D5 Render / Lumion / Enscape　·　图像后期 Adobe Photoshop（PS）</p>
+<article><div><small>JAVASCRIPT　/　CANVAS</small><h3>断潮令 · TideEdict</h3><p class="project-type">实时策略游戏 · 0.10 试玩版</p>
+<p>从 40 张牌中挑 8 张，决定哪一路守桥、哪一路攻城。每 20 秒目标换路，最后 30 秒进入决战。也可以带着同一套卡组挑战 21 站深海远征。</p>
+<p class="meta">建议横屏，先选「电脑陪练」。选牌后点上桥或下桥出兵。支持同屏双人，远征进度保存在当前浏览器。网页不能开局域网房间。</p>
+<div class="actions project-links"><a href="tide/index.html" target="_blank" rel="noopener">开始试玩 ↗</a><a href="#tide-notes">查看实现细节</a></div></div>
+<figure><img src="tide/cover.jpg" loading="lazy" alt="断潮令落日港湾主菜单"><figcaption>浏览器版实机画面 · 新标签页打开</figcaption></figure></article></section>
 <section id="notes"><div class="rule"><h2>技术笔记</h2></div>
 <details><summary>如何发现成绩表里多出的学生？</summary><p>测试名单里，0001 和 0003 属于一班，0002 属于二班。最初提交页显示两人，导出的表格却有三人。定位到导出逻辑查询了所有学生后，我让成绩页、导出和压缩包共用班级名单查询。回归测试直接读取 Excel 内容，核对学号、分数及评语。</p><img loading="lazy" src="submissions1340.png" alt="测试班级的成绩分布与名单"></details>
 <details><summary>定时场景在页面关闭后会怎样？</summary><p>浏览器保存下一次执行的本地时间。页面运行时每两秒检查到期任务，重新打开时按时间顺序补执行。设备功率按额定功率乘以强度比例估算，关闭时计为零。真实设备需要常驻调度服务及硬件状态反馈。</p></details>
 <details><summary>课序与栖居是怎么分层的？</summary>
 <div class="architecture"><figure><img loading="lazy" src="campus-architecture.png" alt="课序的会话、业务逻辑及存储架构"><figcaption>课序 · Spring MVC、JPA 与文件存储</figcaption></figure>
 <figure><img loading="lazy" src="home-architecture.png" alt="栖居的页面、模拟层及存储架构"><figcaption>栖居 · Vue、场景模型与浏览器存储</figcaption></figure></div>
-</details></section>
+</details><details id="tide-notes" open><summary>断潮令如何让不同帧率下的战斗按相同规则推进？</summary><p>画面由浏览器请求动画帧，战斗按每秒 30 步更新。每帧把经过的时间累加，够一步就结算一步。单帧最多计入 0.22 秒，长时间卡顿后不会一次补算整段战斗。远征在选站和结算时保存，重新进入未完成的战斗会从战前开始。</p></details></section>
 </main><footer>东子　·　个人项目，开发过程使用 AI 辅助<a target="_blank" rel="noopener" href="https://github.com/dongqianzi">GitHub 主页</a></footer>
 </body></html>
